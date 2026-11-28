@@ -609,22 +609,35 @@ func (p *Prompt) drawButtonImages(w term.Writer) {
 	if p.cfg.ButtonImages == nil {
 		return
 	}
+	for i, label := range p.optionLabels() {
+		opt := p.optComp[i]
+		if p.cfg.ButtonImages.Draw(w, label, opt.state) {
+			continue
+		}
+		opt.drawSolid(&VirtualWriter{
+			Writer: w, Offset: term.Coordinates{X: label.Min.X, Y: label.Min.Y},
+			Width: label.Dx(), Height: label.Dy(),
+		})
+	}
+}
+
+// optionLabels is the cells each option's label takes in the layout of
+// the last Resize, indexed like the options. An option the Resize left
+// no cell is empty.
+func (p *Prompt) optionLabels() []image.Rectangle {
+	labels := make([]image.Rectangle, len(p.optComp))
 	origin := p.opts.Position()
 	for _, r := range p.optRows {
 		top := origin.Y + r.row.Position().Y
 		for i := range r.opts.opts {
 			v := &r.opts.opts[i]
-			pos := term.Coordinates{X: origin.X + v.Position().X, Y: top + v.Position().Y}
-			label := image.Rect(pos.X, pos.Y, pos.X+v.Width(), pos.Y+v.Height())
-			opt := p.optComp[r.first+i]
-			if p.cfg.ButtonImages.Draw(w, label, opt.state) {
-				continue
+			pos := image.Pt(origin.X+v.Position().X, top+v.Position().Y)
+			labels[r.first+i] = image.Rectangle{
+				Min: pos, Max: pos.Add(image.Pt(v.Width(), v.Height())),
 			}
-			opt.drawSolid(&VirtualWriter{
-				Writer: w, Offset: pos, Width: label.Dx(), Height: label.Dy(),
-			})
 		}
 	}
+	return labels
 }
 
 // Dimensions satisfies Floating.
@@ -673,24 +686,29 @@ func (p *Prompt) optsDimensions() (int, int) {
 // OptionAt returns the index of the option at the given coordinates,
 // or -1 if no option is at that position. Coordinates are those of
 // the last Resize, and an option cut off by it is not at the cells
-// it was cut off from.
+// it was cut off from. An option is at the cells of its label and at
+// those its ButtonImages reach around it, so the pointer is on it
+// wherever it is drawn. Where the images of options overlap, as when
+// rows of options are packed, the cell is the label's it shows, or the
+// option drawn last, whose images are on top.
 func (p *Prompt) OptionAt(x, y int) int {
 	if x < 0 || y < 0 || x >= p.width || y >= p.height {
 		return -1
 	}
-	origin := p.opts.Position()
-	x, y = x-origin.X, y-origin.Y
-	for _, r := range p.optRows {
-		top := r.row.Position().Y
-		if y < top || y >= top+r.row.height {
-			continue
+	pt := image.Pt(x, y)
+	o := p.outset()
+	at := -1
+	for i, label := range p.optionLabels() {
+		if pt.In(label) {
+			return i
 		}
-		if i := r.opts.optionAt(x, y-top); i >= 0 {
-			return r.first + i
+		images := image.Rect(label.Min.X-o.Sides, label.Min.Y-o.Top,
+			label.Max.X+o.Sides, label.Max.Y+o.Bottom)
+		if !label.Empty() && pt.In(images) {
+			at = i
 		}
-		return -1
 	}
-	return -1
+	return at
 }
 
 // MessageAt returns the cell of the message, scrolled SeekOffset rows
@@ -925,17 +943,4 @@ func (r *promptRow) Draw(w term.Writer) {
 	for i := range r.opts {
 		r.opts[i].Draw(w)
 	}
-}
-
-// optionAt returns the index within the row of the option at x, y
-// in row coordinates, or -1.
-func (r *promptRow) optionAt(x, y int) int {
-	for i := range r.opts {
-		pos := r.opts[i].Position()
-		if x >= pos.X && x < pos.X+r.opts[i].Width() &&
-			y >= 0 && y < r.opts[i].Height() {
-			return i
-		}
-	}
-	return -1
 }

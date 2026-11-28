@@ -767,6 +767,11 @@ func TestPromptDrawsWithinItsBounds(t *testing.T) {
 
 func TestPromptOptionAt(t *testing.T) {
 	four := linesPrompt(fourLines, "Yes", "No")
+	imaged := fixedPrompt(2, "Go", "Skip")
+	imaged.ButtonImages = &ButtonImages{
+		Idle:   testButtonImage("idle"),
+		Outset: ButtonOutset{Top: 1, Bottom: 1, Sides: 2},
+	}
 	at := func(width, height int) func(*Prompt) {
 		return func(p *Prompt) { p.Resize(width, height) }
 	}
@@ -823,6 +828,22 @@ func TestPromptOptionAt(t *testing.T) {
 			p.Resize(12, 5)
 			p.Init(four)
 		}, 2, 4, -1},
+		// "Go" at x=3..6 and "Skip" at 11..14 on row 3, their images
+		// at x=1..8 and 9..16 on rows 2..4.
+		{"the label of an option with images", imaged, at(18, 5), 4, 3, 0},
+		{"the left of an option's images", imaged, at(18, 5), 1, 3, 0},
+		{"the right of an option's images", imaged, at(18, 5), 8, 3, 0},
+		{"the left of the next option's images", imaged, at(18, 5), 9, 3, 1},
+		{"the margin left of the images", imaged, at(18, 5), 0, 3, -1},
+		{"the margin right of the images", imaged, at(18, 5), 17, 3, -1},
+		{"the row the images reach above", imaged, at(18, 5), 1, 2, 0},
+		{"the row the images reach below", imaged, at(18, 5), 16, 4, 1},
+		{"the message above the images", imaged, at(18, 5), 4, 1, -1},
+		// Packed: "Go" at x=5..8 on row 4 and "Skip" on row 5, their
+		// images at x=3..10 on rows 3..5 and 4..6.
+		{"a label under the images of the next row", imaged, at(15, 7), 5, 4, 0},
+		{"images under those of the next row", imaged, at(15, 7), 3, 4, 1},
+		{"the images of a packed row alone", imaged, at(15, 7), 3, 3, 0},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -1762,17 +1783,19 @@ func TestPromptButtonImagesLayout(t *testing.T) {
 		assert.Equal(t, 3, height)
 	})
 
-	t.Run("OptionAt hits only the labels", func(t *testing.T) {
+	t.Run("OptionAt hits the images", func(t *testing.T) {
 		cfg := fixedPrompt(2, "Go", "Skip")
 		cfg.ButtonImages = images
 		p := NewPrompt(cfg)
-		p.Resize(16, 5)
+		p.Resize(18, 5)
 		want := make(map[term.Coordinates]int)
-		for x := range 4 {
-			want[term.Coordinates{X: 2 + x, Y: 3}] = 0
-			want[term.Coordinates{X: 10 + x, Y: 3}] = 1
+		for y := 2; y <= 4; y++ {
+			for x := range 8 {
+				want[term.Coordinates{X: 1 + x, Y: y}] = 0
+				want[term.Coordinates{X: 9 + x, Y: y}] = 1
+			}
 		}
-		assert.Equal(t, want, optionCells(p, 16, 5))
+		assert.Equal(t, want, optionCells(p, 18, 5))
 	})
 }
 
