@@ -53,6 +53,21 @@ func (u URI) Path() string {
 	return u.parsed.Path
 }
 
+// LocalPath returns Path as a path of this host. It is only meaningful for a
+// URI naming a file on this host. See LocalPath.
+func (u URI) LocalPath() string {
+	return LocalPath(u.parsed.Path)
+}
+
+// LocalPath maps p, the path of a file URI on this host, to a path the os
+// package accepts. On unix it returns p unchanged. On Windows it drops the
+// separator before a drive letter, turning /C:/x into C:/x and \C:\x, which
+// filepath.Join makes of such a path, into C:\x. Any other path, such as a
+// relative one or one starting with ~, is returned unchanged.
+func LocalPath(p string) string {
+	return localPath(p)
+}
+
 // Hostname returns the hostname of this URI or an empty string
 // if hostname is not specified.
 func (u URI) Hostname() string {
@@ -125,7 +140,7 @@ func Join(uri URI, elem ...string) URI {
 
 // Dir returns all but the last element of this URI's path.
 func Dir(uri URI) URI {
-	uri.parsed.Path = filepath.Dir(uri.parsed.Path)
+	uri.parsed.Path = path.Dir(uri.parsed.Path)
 	ret, err := ParseURI(uri.parsed.String())
 	if err != nil {
 		panic("failed to parse internally generated URI")
@@ -136,17 +151,20 @@ func Dir(uri URI) URI {
 // ExpandPathWithURI finds the absolute path of a relative path.
 // It uses the given URI to resolve user and cwd so ~ is an alias
 // for a path relative to the base of the URI.
-// See ExpandPath for more details.
+// See ExpandPath for more details. Both path and the path of the URI are
+// mapped with LocalPath first, so that on Windows /C:/x is treated as the
+// absolute path C:/x rather than joined to the URI.
 func ExpandPathWithURI(
 	path string, uri URI,
 ) (string, error) {
-	return ExpandPath(path, func() (*user.User, error) {
+	root := uri.LocalPath()
+	return ExpandPath(LocalPath(path), func() (*user.User, error) {
 		return &user.User{
 			Username: uri.User(),
-			HomeDir:  uri.Path(),
+			HomeDir:  root,
 		}, nil
 	}, func() (string, error) {
-		return uri.Path(), nil
+		return root, nil
 	})
 }
 
@@ -208,7 +226,7 @@ func RelPath(base, target URI) string {
 	if HasPrefix(target, base) {
 		relpath, err := filepath.Rel(base.Path(), target.Path())
 		if err == nil {
-			return relpath
+			return filepath.ToSlash(relpath)
 		}
 	}
 	return target.Path()
@@ -225,7 +243,17 @@ func CurrentUserHostURI(path string) (URI, error) {
 	if err != nil {
 		return URI{}, err
 	}
-	return makeLocalURI(absPath)
+	return FileURI(absPath)
+}
+
+// FileURI returns the file URI naming p, an absolute path of this host. On
+// Windows C:\x becomes file:///C:/x, whose Path is /C:/x.
+func FileURI(p string) (URI, error) {
+	u, err := url.Parse("file://" + slashPath(p))
+	if err != nil {
+		return URI{}, err
+	}
+	return makeFileURI(u)
 }
 
 // WithPath maps the given URI to returns a URI with
@@ -265,26 +293,16 @@ func makeRemoteURI(u *url.URL) URI {
 }
 
 func makeFileURI(u *url.URL) (URI, error) {
-	path := sanitizeFilePath(u.Path)
-	u.Path = path
+	p := sanitizeFilePath(u.Path)
+	u.Path = p
 	if u.Scheme == "" {
 		return URI{}, fmt.Errorf("invalid empty scheme %#v", u)
 	}
-	return URI{uri: u.String(), parsed: *u, name: filepath.Base(path)}, nil
-}
-
-func makeLocalURI(path string) (URI, error) {
-	uriStr := "file://" + path
-	u, err := url.Parse(uriStr)
-	if err != nil {
-		return URI{}, err
-	}
-
-	return makeFileURI(u)
+	return URI{uri: u.String(), parsed: *u, name: path.Base(p)}, nil
 }
 
 func sanitizeFilePath(resource string) string {
-	resource = filepath.Clean(resource)
+	resource = cleanPath(resource)
 	return sanitizeLine(resource)
 }
 
