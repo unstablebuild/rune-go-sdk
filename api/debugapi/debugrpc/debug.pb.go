@@ -1676,6 +1676,71 @@ func (x *CreateSessionRequest) GetClient() *ClientCapabilities {
 	return nil
 }
 
+type CreateSessionConnectRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// lang_id selects the adapter configuration registered under
+	// debugger.<lang_id>; its command is replaced by address.
+	LangId string `protobuf:"bytes,1,opt,name=lang_id,json=langId,proto3" json:"lang_id,omitempty"`
+	// address is the host:port the adapter listens on, dialed from
+	// the host running the IDE.
+	Address string `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	// Optional client capabilities, as in CreateSessionRequest.
+	Client        *ClientCapabilities `protobuf:"bytes,3,opt,name=client,proto3" json:"client,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSessionConnectRequest) Reset() {
+	*x = CreateSessionConnectRequest{}
+	mi := &file_debugrpc_debug_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSessionConnectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSessionConnectRequest) ProtoMessage() {}
+
+func (x *CreateSessionConnectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_debugrpc_debug_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSessionConnectRequest.ProtoReflect.Descriptor instead.
+func (*CreateSessionConnectRequest) Descriptor() ([]byte, []int) {
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *CreateSessionConnectRequest) GetLangId() string {
+	if x != nil {
+		return x.LangId
+	}
+	return ""
+}
+
+func (x *CreateSessionConnectRequest) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+func (x *CreateSessionConnectRequest) GetClient() *ClientCapabilities {
+	if x != nil {
+		return x.Client
+	}
+	return nil
+}
+
 type ClientCapabilities struct {
 	state                        protoimpl.MessageState `protogen:"open.v1"`
 	ClientId                     string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
@@ -1697,7 +1762,7 @@ type ClientCapabilities struct {
 
 func (x *ClientCapabilities) Reset() {
 	*x = ClientCapabilities{}
-	mi := &file_debugrpc_debug_proto_msgTypes[15]
+	mi := &file_debugrpc_debug_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1709,7 +1774,7 @@ func (x *ClientCapabilities) String() string {
 func (*ClientCapabilities) ProtoMessage() {}
 
 func (x *ClientCapabilities) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[15]
+	mi := &file_debugrpc_debug_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1722,7 +1787,7 @@ func (x *ClientCapabilities) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientCapabilities.ProtoReflect.Descriptor instead.
 func (*ClientCapabilities) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{15}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ClientCapabilities) GetClientId() string {
@@ -1834,7 +1899,7 @@ type SessionEvent struct {
 
 func (x *SessionEvent) Reset() {
 	*x = SessionEvent{}
-	mi := &file_debugrpc_debug_proto_msgTypes[16]
+	mi := &file_debugrpc_debug_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1846,7 +1911,7 @@ func (x *SessionEvent) String() string {
 func (*SessionEvent) ProtoMessage() {}
 
 func (x *SessionEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[16]
+	mi := &file_debugrpc_debug_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1859,7 +1924,7 @@ func (x *SessionEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionEvent.ProtoReflect.Descriptor instead.
 func (*SessionEvent) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{16}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SessionEvent) GetPayload() isSessionEvent_Payload {
@@ -1928,7 +1993,7 @@ type SessionOpened struct {
 
 func (x *SessionOpened) Reset() {
 	*x = SessionOpened{}
-	mi := &file_debugrpc_debug_proto_msgTypes[17]
+	mi := &file_debugrpc_debug_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1940,7 +2005,7 @@ func (x *SessionOpened) String() string {
 func (*SessionOpened) ProtoMessage() {}
 
 func (x *SessionOpened) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[17]
+	mi := &file_debugrpc_debug_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1953,7 +2018,7 @@ func (x *SessionOpened) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionOpened.ProtoReflect.Descriptor instead.
 func (*SessionOpened) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{17}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SessionOpened) GetSessionId() string {
@@ -1981,7 +2046,7 @@ type SessionClosed struct {
 
 func (x *SessionClosed) Reset() {
 	*x = SessionClosed{}
-	mi := &file_debugrpc_debug_proto_msgTypes[18]
+	mi := &file_debugrpc_debug_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1993,7 +2058,7 @@ func (x *SessionClosed) String() string {
 func (*SessionClosed) ProtoMessage() {}
 
 func (x *SessionClosed) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[18]
+	mi := &file_debugrpc_debug_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2006,7 +2071,7 @@ func (x *SessionClosed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionClosed.ProtoReflect.Descriptor instead.
 func (*SessionClosed) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{18}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SessionClosed) GetReason() string {
@@ -2017,21 +2082,25 @@ func (x *SessionClosed) GetReason() string {
 }
 
 type LaunchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Program       string                 `protobuf:"bytes,1,opt,name=program,proto3" json:"program,omitempty"`
-	Args          []string               `protobuf:"bytes,2,rep,name=args,proto3" json:"args,omitempty"`
-	Cwd           string                 `protobuf:"bytes,3,opt,name=cwd,proto3" json:"cwd,omitempty"`
-	Env           map[string]string      `protobuf:"bytes,4,rep,name=env,proto3" json:"env,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	StopOnEntry   bool                   `protobuf:"varint,5,opt,name=stop_on_entry,json=stopOnEntry,proto3" json:"stop_on_entry,omitempty"`
-	NoDebug       bool                   `protobuf:"varint,6,opt,name=no_debug,json=noDebug,proto3" json:"no_debug,omitempty"`
-	SessionId     string                 `protobuf:"bytes,100,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Program     string                 `protobuf:"bytes,1,opt,name=program,proto3" json:"program,omitempty"`
+	Args        []string               `protobuf:"bytes,2,rep,name=args,proto3" json:"args,omitempty"`
+	Cwd         string                 `protobuf:"bytes,3,opt,name=cwd,proto3" json:"cwd,omitempty"`
+	Env         map[string]string      `protobuf:"bytes,4,rep,name=env,proto3" json:"env,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	StopOnEntry bool                   `protobuf:"varint,5,opt,name=stop_on_entry,json=stopOnEntry,proto3" json:"stop_on_entry,omitempty"`
+	NoDebug     bool                   `protobuf:"varint,6,opt,name=no_debug,json=noDebug,proto3" json:"no_debug,omitempty"`
+	// extra holds a JSON object of adapter-specific launch
+	// arguments. It overrides the configured template and is
+	// overridden by the typed fields above.
+	Extra         []byte `protobuf:"bytes,7,opt,name=extra,proto3" json:"extra,omitempty"`
+	SessionId     string `protobuf:"bytes,100,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LaunchRequest) Reset() {
 	*x = LaunchRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[19]
+	mi := &file_debugrpc_debug_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2043,7 +2112,7 @@ func (x *LaunchRequest) String() string {
 func (*LaunchRequest) ProtoMessage() {}
 
 func (x *LaunchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[19]
+	mi := &file_debugrpc_debug_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2056,7 +2125,7 @@ func (x *LaunchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LaunchRequest.ProtoReflect.Descriptor instead.
 func (*LaunchRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{19}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *LaunchRequest) GetProgram() string {
@@ -2101,6 +2170,13 @@ func (x *LaunchRequest) GetNoDebug() bool {
 	return false
 }
 
+func (x *LaunchRequest) GetExtra() []byte {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
+}
+
 func (x *LaunchRequest) GetSessionId() string {
 	if x != nil {
 		return x.SessionId
@@ -2116,7 +2192,7 @@ type LaunchResponse struct {
 
 func (x *LaunchResponse) Reset() {
 	*x = LaunchResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[20]
+	mi := &file_debugrpc_debug_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2128,7 +2204,7 @@ func (x *LaunchResponse) String() string {
 func (*LaunchResponse) ProtoMessage() {}
 
 func (x *LaunchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[20]
+	mi := &file_debugrpc_debug_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2141,21 +2217,25 @@ func (x *LaunchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LaunchResponse.ProtoReflect.Descriptor instead.
 func (*LaunchResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{20}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{21}
 }
 
 type AttachRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Pid           int32                  `protobuf:"varint,1,opt,name=pid,proto3" json:"pid,omitempty"`
-	Program       string                 `protobuf:"bytes,2,opt,name=program,proto3" json:"program,omitempty"`
-	SessionId     string                 `protobuf:"bytes,100,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Pid     int32                  `protobuf:"varint,1,opt,name=pid,proto3" json:"pid,omitempty"`
+	Program string                 `protobuf:"bytes,2,opt,name=program,proto3" json:"program,omitempty"`
+	// extra holds a JSON object of adapter-specific attach
+	// arguments. It overrides the configured template and is
+	// overridden by the typed fields above.
+	Extra         []byte `protobuf:"bytes,3,opt,name=extra,proto3" json:"extra,omitempty"`
+	SessionId     string `protobuf:"bytes,100,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AttachRequest) Reset() {
 	*x = AttachRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[21]
+	mi := &file_debugrpc_debug_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2167,7 +2247,7 @@ func (x *AttachRequest) String() string {
 func (*AttachRequest) ProtoMessage() {}
 
 func (x *AttachRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[21]
+	mi := &file_debugrpc_debug_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2180,7 +2260,7 @@ func (x *AttachRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachRequest.ProtoReflect.Descriptor instead.
 func (*AttachRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{21}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AttachRequest) GetPid() int32 {
@@ -2195,6 +2275,13 @@ func (x *AttachRequest) GetProgram() string {
 		return x.Program
 	}
 	return ""
+}
+
+func (x *AttachRequest) GetExtra() []byte {
+	if x != nil {
+		return x.Extra
+	}
+	return nil
 }
 
 func (x *AttachRequest) GetSessionId() string {
@@ -2212,7 +2299,7 @@ type AttachResponse struct {
 
 func (x *AttachResponse) Reset() {
 	*x = AttachResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[22]
+	mi := &file_debugrpc_debug_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2224,7 +2311,7 @@ func (x *AttachResponse) String() string {
 func (*AttachResponse) ProtoMessage() {}
 
 func (x *AttachResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[22]
+	mi := &file_debugrpc_debug_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2237,7 +2324,7 @@ func (x *AttachResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachResponse.ProtoReflect.Descriptor instead.
 func (*AttachResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{22}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{23}
 }
 
 type ConfigurationDoneRequest struct {
@@ -2249,7 +2336,7 @@ type ConfigurationDoneRequest struct {
 
 func (x *ConfigurationDoneRequest) Reset() {
 	*x = ConfigurationDoneRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[23]
+	mi := &file_debugrpc_debug_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2261,7 +2348,7 @@ func (x *ConfigurationDoneRequest) String() string {
 func (*ConfigurationDoneRequest) ProtoMessage() {}
 
 func (x *ConfigurationDoneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[23]
+	mi := &file_debugrpc_debug_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2274,7 +2361,7 @@ func (x *ConfigurationDoneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigurationDoneRequest.ProtoReflect.Descriptor instead.
 func (*ConfigurationDoneRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{23}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ConfigurationDoneRequest) GetSessionId() string {
@@ -2292,7 +2379,7 @@ type ConfigurationDoneResponse struct {
 
 func (x *ConfigurationDoneResponse) Reset() {
 	*x = ConfigurationDoneResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[24]
+	mi := &file_debugrpc_debug_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2304,7 +2391,7 @@ func (x *ConfigurationDoneResponse) String() string {
 func (*ConfigurationDoneResponse) ProtoMessage() {}
 
 func (x *ConfigurationDoneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[24]
+	mi := &file_debugrpc_debug_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2317,7 +2404,7 @@ func (x *ConfigurationDoneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfigurationDoneResponse.ProtoReflect.Descriptor instead.
 func (*ConfigurationDoneResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{24}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{25}
 }
 
 type DisconnectRequest struct {
@@ -2332,7 +2419,7 @@ type DisconnectRequest struct {
 
 func (x *DisconnectRequest) Reset() {
 	*x = DisconnectRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[25]
+	mi := &file_debugrpc_debug_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2431,7 @@ func (x *DisconnectRequest) String() string {
 func (*DisconnectRequest) ProtoMessage() {}
 
 func (x *DisconnectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[25]
+	mi := &file_debugrpc_debug_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2357,7 +2444,7 @@ func (x *DisconnectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectRequest.ProtoReflect.Descriptor instead.
 func (*DisconnectRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{25}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DisconnectRequest) GetRestart() bool {
@@ -2396,7 +2483,7 @@ type DisconnectResponse struct {
 
 func (x *DisconnectResponse) Reset() {
 	*x = DisconnectResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[26]
+	mi := &file_debugrpc_debug_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2408,7 +2495,7 @@ func (x *DisconnectResponse) String() string {
 func (*DisconnectResponse) ProtoMessage() {}
 
 func (x *DisconnectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[26]
+	mi := &file_debugrpc_debug_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2421,7 +2508,7 @@ func (x *DisconnectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectResponse.ProtoReflect.Descriptor instead.
 func (*DisconnectResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{26}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{27}
 }
 
 type TerminateRequest struct {
@@ -2434,7 +2521,7 @@ type TerminateRequest struct {
 
 func (x *TerminateRequest) Reset() {
 	*x = TerminateRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[27]
+	mi := &file_debugrpc_debug_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2446,7 +2533,7 @@ func (x *TerminateRequest) String() string {
 func (*TerminateRequest) ProtoMessage() {}
 
 func (x *TerminateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[27]
+	mi := &file_debugrpc_debug_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2459,7 +2546,7 @@ func (x *TerminateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminateRequest.ProtoReflect.Descriptor instead.
 func (*TerminateRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{27}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TerminateRequest) GetRestart() bool {
@@ -2484,7 +2571,7 @@ type TerminateResponse struct {
 
 func (x *TerminateResponse) Reset() {
 	*x = TerminateResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[28]
+	mi := &file_debugrpc_debug_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2496,7 +2583,7 @@ func (x *TerminateResponse) String() string {
 func (*TerminateResponse) ProtoMessage() {}
 
 func (x *TerminateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[28]
+	mi := &file_debugrpc_debug_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2509,7 +2596,7 @@ func (x *TerminateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TerminateResponse.ProtoReflect.Descriptor instead.
 func (*TerminateResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{28}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{29}
 }
 
 type RestartRequest struct {
@@ -2521,7 +2608,7 @@ type RestartRequest struct {
 
 func (x *RestartRequest) Reset() {
 	*x = RestartRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[29]
+	mi := &file_debugrpc_debug_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2533,7 +2620,7 @@ func (x *RestartRequest) String() string {
 func (*RestartRequest) ProtoMessage() {}
 
 func (x *RestartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[29]
+	mi := &file_debugrpc_debug_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2546,7 +2633,7 @@ func (x *RestartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestartRequest.ProtoReflect.Descriptor instead.
 func (*RestartRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{29}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RestartRequest) GetSessionId() string {
@@ -2564,7 +2651,7 @@ type RestartResponse struct {
 
 func (x *RestartResponse) Reset() {
 	*x = RestartResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[30]
+	mi := &file_debugrpc_debug_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2576,7 +2663,7 @@ func (x *RestartResponse) String() string {
 func (*RestartResponse) ProtoMessage() {}
 
 func (x *RestartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[30]
+	mi := &file_debugrpc_debug_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2589,7 +2676,7 @@ func (x *RestartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestartResponse.ProtoReflect.Descriptor instead.
 func (*RestartResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{30}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{31}
 }
 
 type SetBreakpointsRequest struct {
@@ -2604,7 +2691,7 @@ type SetBreakpointsRequest struct {
 
 func (x *SetBreakpointsRequest) Reset() {
 	*x = SetBreakpointsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[31]
+	mi := &file_debugrpc_debug_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2616,7 +2703,7 @@ func (x *SetBreakpointsRequest) String() string {
 func (*SetBreakpointsRequest) ProtoMessage() {}
 
 func (x *SetBreakpointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[31]
+	mi := &file_debugrpc_debug_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2629,7 +2716,7 @@ func (x *SetBreakpointsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBreakpointsRequest.ProtoReflect.Descriptor instead.
 func (*SetBreakpointsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{31}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SetBreakpointsRequest) GetSource() *Source {
@@ -2669,7 +2756,7 @@ type SetBreakpointsResponse struct {
 
 func (x *SetBreakpointsResponse) Reset() {
 	*x = SetBreakpointsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[32]
+	mi := &file_debugrpc_debug_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2681,7 +2768,7 @@ func (x *SetBreakpointsResponse) String() string {
 func (*SetBreakpointsResponse) ProtoMessage() {}
 
 func (x *SetBreakpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[32]
+	mi := &file_debugrpc_debug_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2694,7 +2781,7 @@ func (x *SetBreakpointsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBreakpointsResponse.ProtoReflect.Descriptor instead.
 func (*SetBreakpointsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{32}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *SetBreakpointsResponse) GetBreakpoints() []*Breakpoint {
@@ -2714,7 +2801,7 @@ type SetFunctionBreakpointsRequest struct {
 
 func (x *SetFunctionBreakpointsRequest) Reset() {
 	*x = SetFunctionBreakpointsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[33]
+	mi := &file_debugrpc_debug_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2726,7 +2813,7 @@ func (x *SetFunctionBreakpointsRequest) String() string {
 func (*SetFunctionBreakpointsRequest) ProtoMessage() {}
 
 func (x *SetFunctionBreakpointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[33]
+	mi := &file_debugrpc_debug_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2739,7 +2826,7 @@ func (x *SetFunctionBreakpointsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFunctionBreakpointsRequest.ProtoReflect.Descriptor instead.
 func (*SetFunctionBreakpointsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{33}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *SetFunctionBreakpointsRequest) GetBreakpoints() []*FunctionBreakpoint {
@@ -2765,7 +2852,7 @@ type SetFunctionBreakpointsResponse struct {
 
 func (x *SetFunctionBreakpointsResponse) Reset() {
 	*x = SetFunctionBreakpointsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[34]
+	mi := &file_debugrpc_debug_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2777,7 +2864,7 @@ func (x *SetFunctionBreakpointsResponse) String() string {
 func (*SetFunctionBreakpointsResponse) ProtoMessage() {}
 
 func (x *SetFunctionBreakpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[34]
+	mi := &file_debugrpc_debug_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2790,7 +2877,7 @@ func (x *SetFunctionBreakpointsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFunctionBreakpointsResponse.ProtoReflect.Descriptor instead.
 func (*SetFunctionBreakpointsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{34}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *SetFunctionBreakpointsResponse) GetBreakpoints() []*Breakpoint {
@@ -2810,7 +2897,7 @@ type SetExceptionBreakpointsRequest struct {
 
 func (x *SetExceptionBreakpointsRequest) Reset() {
 	*x = SetExceptionBreakpointsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[35]
+	mi := &file_debugrpc_debug_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2822,7 +2909,7 @@ func (x *SetExceptionBreakpointsRequest) String() string {
 func (*SetExceptionBreakpointsRequest) ProtoMessage() {}
 
 func (x *SetExceptionBreakpointsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[35]
+	mi := &file_debugrpc_debug_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2835,7 +2922,7 @@ func (x *SetExceptionBreakpointsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExceptionBreakpointsRequest.ProtoReflect.Descriptor instead.
 func (*SetExceptionBreakpointsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{35}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *SetExceptionBreakpointsRequest) GetFilters() []string {
@@ -2861,7 +2948,7 @@ type SetExceptionBreakpointsResponse struct {
 
 func (x *SetExceptionBreakpointsResponse) Reset() {
 	*x = SetExceptionBreakpointsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[36]
+	mi := &file_debugrpc_debug_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2873,7 +2960,7 @@ func (x *SetExceptionBreakpointsResponse) String() string {
 func (*SetExceptionBreakpointsResponse) ProtoMessage() {}
 
 func (x *SetExceptionBreakpointsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[36]
+	mi := &file_debugrpc_debug_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2886,7 +2973,7 @@ func (x *SetExceptionBreakpointsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExceptionBreakpointsResponse.ProtoReflect.Descriptor instead.
 func (*SetExceptionBreakpointsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{36}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *SetExceptionBreakpointsResponse) GetBreakpoints() []*Breakpoint {
@@ -2907,7 +2994,7 @@ type ContinueRequest struct {
 
 func (x *ContinueRequest) Reset() {
 	*x = ContinueRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[37]
+	mi := &file_debugrpc_debug_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2919,7 +3006,7 @@ func (x *ContinueRequest) String() string {
 func (*ContinueRequest) ProtoMessage() {}
 
 func (x *ContinueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[37]
+	mi := &file_debugrpc_debug_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2932,7 +3019,7 @@ func (x *ContinueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContinueRequest.ProtoReflect.Descriptor instead.
 func (*ContinueRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{37}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ContinueRequest) GetThreadId() int32 {
@@ -2965,7 +3052,7 @@ type ContinueResponse struct {
 
 func (x *ContinueResponse) Reset() {
 	*x = ContinueResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[38]
+	mi := &file_debugrpc_debug_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2977,7 +3064,7 @@ func (x *ContinueResponse) String() string {
 func (*ContinueResponse) ProtoMessage() {}
 
 func (x *ContinueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[38]
+	mi := &file_debugrpc_debug_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2990,7 +3077,7 @@ func (x *ContinueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContinueResponse.ProtoReflect.Descriptor instead.
 func (*ContinueResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{38}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ContinueResponse) GetAllThreadsContinued() bool {
@@ -3012,7 +3099,7 @@ type NextRequest struct {
 
 func (x *NextRequest) Reset() {
 	*x = NextRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[39]
+	mi := &file_debugrpc_debug_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3024,7 +3111,7 @@ func (x *NextRequest) String() string {
 func (*NextRequest) ProtoMessage() {}
 
 func (x *NextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[39]
+	mi := &file_debugrpc_debug_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3037,7 +3124,7 @@ func (x *NextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NextRequest.ProtoReflect.Descriptor instead.
 func (*NextRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{39}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *NextRequest) GetThreadId() int32 {
@@ -3076,7 +3163,7 @@ type NextResponse struct {
 
 func (x *NextResponse) Reset() {
 	*x = NextResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[40]
+	mi := &file_debugrpc_debug_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3088,7 +3175,7 @@ func (x *NextResponse) String() string {
 func (*NextResponse) ProtoMessage() {}
 
 func (x *NextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[40]
+	mi := &file_debugrpc_debug_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3101,7 +3188,7 @@ func (x *NextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NextResponse.ProtoReflect.Descriptor instead.
 func (*NextResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{40}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{41}
 }
 
 type StepInRequest struct {
@@ -3117,7 +3204,7 @@ type StepInRequest struct {
 
 func (x *StepInRequest) Reset() {
 	*x = StepInRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[41]
+	mi := &file_debugrpc_debug_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3129,7 +3216,7 @@ func (x *StepInRequest) String() string {
 func (*StepInRequest) ProtoMessage() {}
 
 func (x *StepInRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[41]
+	mi := &file_debugrpc_debug_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3142,7 +3229,7 @@ func (x *StepInRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepInRequest.ProtoReflect.Descriptor instead.
 func (*StepInRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{41}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *StepInRequest) GetThreadId() int32 {
@@ -3188,7 +3275,7 @@ type StepInResponse struct {
 
 func (x *StepInResponse) Reset() {
 	*x = StepInResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[42]
+	mi := &file_debugrpc_debug_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3200,7 +3287,7 @@ func (x *StepInResponse) String() string {
 func (*StepInResponse) ProtoMessage() {}
 
 func (x *StepInResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[42]
+	mi := &file_debugrpc_debug_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3213,7 +3300,7 @@ func (x *StepInResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepInResponse.ProtoReflect.Descriptor instead.
 func (*StepInResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{42}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{43}
 }
 
 type StepOutRequest struct {
@@ -3228,7 +3315,7 @@ type StepOutRequest struct {
 
 func (x *StepOutRequest) Reset() {
 	*x = StepOutRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[43]
+	mi := &file_debugrpc_debug_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3240,7 +3327,7 @@ func (x *StepOutRequest) String() string {
 func (*StepOutRequest) ProtoMessage() {}
 
 func (x *StepOutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[43]
+	mi := &file_debugrpc_debug_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3253,7 +3340,7 @@ func (x *StepOutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepOutRequest.ProtoReflect.Descriptor instead.
 func (*StepOutRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{43}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *StepOutRequest) GetThreadId() int32 {
@@ -3292,7 +3379,7 @@ type StepOutResponse struct {
 
 func (x *StepOutResponse) Reset() {
 	*x = StepOutResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[44]
+	mi := &file_debugrpc_debug_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3304,7 +3391,7 @@ func (x *StepOutResponse) String() string {
 func (*StepOutResponse) ProtoMessage() {}
 
 func (x *StepOutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[44]
+	mi := &file_debugrpc_debug_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3317,7 +3404,7 @@ func (x *StepOutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepOutResponse.ProtoReflect.Descriptor instead.
 func (*StepOutResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{44}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{45}
 }
 
 type StepBackRequest struct {
@@ -3332,7 +3419,7 @@ type StepBackRequest struct {
 
 func (x *StepBackRequest) Reset() {
 	*x = StepBackRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[45]
+	mi := &file_debugrpc_debug_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3344,7 +3431,7 @@ func (x *StepBackRequest) String() string {
 func (*StepBackRequest) ProtoMessage() {}
 
 func (x *StepBackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[45]
+	mi := &file_debugrpc_debug_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3357,7 +3444,7 @@ func (x *StepBackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepBackRequest.ProtoReflect.Descriptor instead.
 func (*StepBackRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{45}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *StepBackRequest) GetThreadId() int32 {
@@ -3396,7 +3483,7 @@ type StepBackResponse struct {
 
 func (x *StepBackResponse) Reset() {
 	*x = StepBackResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[46]
+	mi := &file_debugrpc_debug_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3408,7 +3495,7 @@ func (x *StepBackResponse) String() string {
 func (*StepBackResponse) ProtoMessage() {}
 
 func (x *StepBackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[46]
+	mi := &file_debugrpc_debug_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3421,7 +3508,7 @@ func (x *StepBackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepBackResponse.ProtoReflect.Descriptor instead.
 func (*StepBackResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{46}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{47}
 }
 
 type ReverseContinueRequest struct {
@@ -3435,7 +3522,7 @@ type ReverseContinueRequest struct {
 
 func (x *ReverseContinueRequest) Reset() {
 	*x = ReverseContinueRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[47]
+	mi := &file_debugrpc_debug_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3447,7 +3534,7 @@ func (x *ReverseContinueRequest) String() string {
 func (*ReverseContinueRequest) ProtoMessage() {}
 
 func (x *ReverseContinueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[47]
+	mi := &file_debugrpc_debug_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3460,7 +3547,7 @@ func (x *ReverseContinueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseContinueRequest.ProtoReflect.Descriptor instead.
 func (*ReverseContinueRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{47}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ReverseContinueRequest) GetThreadId() int32 {
@@ -3492,7 +3579,7 @@ type ReverseContinueResponse struct {
 
 func (x *ReverseContinueResponse) Reset() {
 	*x = ReverseContinueResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[48]
+	mi := &file_debugrpc_debug_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3504,7 +3591,7 @@ func (x *ReverseContinueResponse) String() string {
 func (*ReverseContinueResponse) ProtoMessage() {}
 
 func (x *ReverseContinueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[48]
+	mi := &file_debugrpc_debug_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3517,7 +3604,7 @@ func (x *ReverseContinueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReverseContinueResponse.ProtoReflect.Descriptor instead.
 func (*ReverseContinueResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{48}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{49}
 }
 
 type PauseRequest struct {
@@ -3530,7 +3617,7 @@ type PauseRequest struct {
 
 func (x *PauseRequest) Reset() {
 	*x = PauseRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[49]
+	mi := &file_debugrpc_debug_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3542,7 +3629,7 @@ func (x *PauseRequest) String() string {
 func (*PauseRequest) ProtoMessage() {}
 
 func (x *PauseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[49]
+	mi := &file_debugrpc_debug_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3555,7 +3642,7 @@ func (x *PauseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PauseRequest.ProtoReflect.Descriptor instead.
 func (*PauseRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{49}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *PauseRequest) GetThreadId() int32 {
@@ -3580,7 +3667,7 @@ type PauseResponse struct {
 
 func (x *PauseResponse) Reset() {
 	*x = PauseResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[50]
+	mi := &file_debugrpc_debug_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3592,7 +3679,7 @@ func (x *PauseResponse) String() string {
 func (*PauseResponse) ProtoMessage() {}
 
 func (x *PauseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[50]
+	mi := &file_debugrpc_debug_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3605,7 +3692,7 @@ func (x *PauseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PauseResponse.ProtoReflect.Descriptor instead.
 func (*PauseResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{50}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{51}
 }
 
 type ThreadsRequest struct {
@@ -3617,7 +3704,7 @@ type ThreadsRequest struct {
 
 func (x *ThreadsRequest) Reset() {
 	*x = ThreadsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[51]
+	mi := &file_debugrpc_debug_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3629,7 +3716,7 @@ func (x *ThreadsRequest) String() string {
 func (*ThreadsRequest) ProtoMessage() {}
 
 func (x *ThreadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[51]
+	mi := &file_debugrpc_debug_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3642,7 +3729,7 @@ func (x *ThreadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThreadsRequest.ProtoReflect.Descriptor instead.
 func (*ThreadsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{51}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ThreadsRequest) GetSessionId() string {
@@ -3661,7 +3748,7 @@ type ThreadsResponse struct {
 
 func (x *ThreadsResponse) Reset() {
 	*x = ThreadsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[52]
+	mi := &file_debugrpc_debug_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3673,7 +3760,7 @@ func (x *ThreadsResponse) String() string {
 func (*ThreadsResponse) ProtoMessage() {}
 
 func (x *ThreadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[52]
+	mi := &file_debugrpc_debug_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3686,7 +3773,7 @@ func (x *ThreadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThreadsResponse.ProtoReflect.Descriptor instead.
 func (*ThreadsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{52}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ThreadsResponse) GetThreads() []*Thread {
@@ -3708,7 +3795,7 @@ type StackTraceRequest struct {
 
 func (x *StackTraceRequest) Reset() {
 	*x = StackTraceRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[53]
+	mi := &file_debugrpc_debug_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3720,7 +3807,7 @@ func (x *StackTraceRequest) String() string {
 func (*StackTraceRequest) ProtoMessage() {}
 
 func (x *StackTraceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[53]
+	mi := &file_debugrpc_debug_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3733,7 +3820,7 @@ func (x *StackTraceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StackTraceRequest.ProtoReflect.Descriptor instead.
 func (*StackTraceRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{53}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *StackTraceRequest) GetThreadId() int32 {
@@ -3774,7 +3861,7 @@ type StackTraceResponse struct {
 
 func (x *StackTraceResponse) Reset() {
 	*x = StackTraceResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[54]
+	mi := &file_debugrpc_debug_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3786,7 +3873,7 @@ func (x *StackTraceResponse) String() string {
 func (*StackTraceResponse) ProtoMessage() {}
 
 func (x *StackTraceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[54]
+	mi := &file_debugrpc_debug_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3799,7 +3886,7 @@ func (x *StackTraceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StackTraceResponse.ProtoReflect.Descriptor instead.
 func (*StackTraceResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{54}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *StackTraceResponse) GetStackFrames() []*StackFrame {
@@ -3826,7 +3913,7 @@ type ScopesRequest struct {
 
 func (x *ScopesRequest) Reset() {
 	*x = ScopesRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[55]
+	mi := &file_debugrpc_debug_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3838,7 +3925,7 @@ func (x *ScopesRequest) String() string {
 func (*ScopesRequest) ProtoMessage() {}
 
 func (x *ScopesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[55]
+	mi := &file_debugrpc_debug_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3851,7 +3938,7 @@ func (x *ScopesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopesRequest.ProtoReflect.Descriptor instead.
 func (*ScopesRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{55}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ScopesRequest) GetFrameId() int32 {
@@ -3877,7 +3964,7 @@ type ScopesResponse struct {
 
 func (x *ScopesResponse) Reset() {
 	*x = ScopesResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[56]
+	mi := &file_debugrpc_debug_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3889,7 +3976,7 @@ func (x *ScopesResponse) String() string {
 func (*ScopesResponse) ProtoMessage() {}
 
 func (x *ScopesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[56]
+	mi := &file_debugrpc_debug_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3902,7 +3989,7 @@ func (x *ScopesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScopesResponse.ProtoReflect.Descriptor instead.
 func (*ScopesResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{56}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ScopesResponse) GetScopes() []*Scope {
@@ -3925,7 +4012,7 @@ type VariablesRequest struct {
 
 func (x *VariablesRequest) Reset() {
 	*x = VariablesRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[57]
+	mi := &file_debugrpc_debug_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3937,7 +4024,7 @@ func (x *VariablesRequest) String() string {
 func (*VariablesRequest) ProtoMessage() {}
 
 func (x *VariablesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[57]
+	mi := &file_debugrpc_debug_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3950,7 +4037,7 @@ func (x *VariablesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariablesRequest.ProtoReflect.Descriptor instead.
 func (*VariablesRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{57}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *VariablesRequest) GetVariablesReference() int32 {
@@ -3997,7 +4084,7 @@ type VariablesResponse struct {
 
 func (x *VariablesResponse) Reset() {
 	*x = VariablesResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[58]
+	mi := &file_debugrpc_debug_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4009,7 +4096,7 @@ func (x *VariablesResponse) String() string {
 func (*VariablesResponse) ProtoMessage() {}
 
 func (x *VariablesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[58]
+	mi := &file_debugrpc_debug_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4022,7 +4109,7 @@ func (x *VariablesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariablesResponse.ProtoReflect.Descriptor instead.
 func (*VariablesResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{58}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *VariablesResponse) GetVariables() []*Variable {
@@ -4044,7 +4131,7 @@ type SetVariableRequest struct {
 
 func (x *SetVariableRequest) Reset() {
 	*x = SetVariableRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[59]
+	mi := &file_debugrpc_debug_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4056,7 +4143,7 @@ func (x *SetVariableRequest) String() string {
 func (*SetVariableRequest) ProtoMessage() {}
 
 func (x *SetVariableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[59]
+	mi := &file_debugrpc_debug_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4069,7 +4156,7 @@ func (x *SetVariableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVariableRequest.ProtoReflect.Descriptor instead.
 func (*SetVariableRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{59}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SetVariableRequest) GetVariablesReference() int32 {
@@ -4113,7 +4200,7 @@ type SetVariableResponse struct {
 
 func (x *SetVariableResponse) Reset() {
 	*x = SetVariableResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[60]
+	mi := &file_debugrpc_debug_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4125,7 +4212,7 @@ func (x *SetVariableResponse) String() string {
 func (*SetVariableResponse) ProtoMessage() {}
 
 func (x *SetVariableResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[60]
+	mi := &file_debugrpc_debug_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4138,7 +4225,7 @@ func (x *SetVariableResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetVariableResponse.ProtoReflect.Descriptor instead.
 func (*SetVariableResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{60}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SetVariableResponse) GetValue() string {
@@ -4187,7 +4274,7 @@ type SourceRequest struct {
 
 func (x *SourceRequest) Reset() {
 	*x = SourceRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[61]
+	mi := &file_debugrpc_debug_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4199,7 +4286,7 @@ func (x *SourceRequest) String() string {
 func (*SourceRequest) ProtoMessage() {}
 
 func (x *SourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[61]
+	mi := &file_debugrpc_debug_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4212,7 +4299,7 @@ func (x *SourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceRequest.ProtoReflect.Descriptor instead.
 func (*SourceRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{61}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *SourceRequest) GetSourceReference() int32 {
@@ -4246,7 +4333,7 @@ type SourceResponse struct {
 
 func (x *SourceResponse) Reset() {
 	*x = SourceResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[62]
+	mi := &file_debugrpc_debug_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4258,7 +4345,7 @@ func (x *SourceResponse) String() string {
 func (*SourceResponse) ProtoMessage() {}
 
 func (x *SourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[62]
+	mi := &file_debugrpc_debug_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4271,7 +4358,7 @@ func (x *SourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SourceResponse.ProtoReflect.Descriptor instead.
 func (*SourceResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{62}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *SourceResponse) GetContent() string {
@@ -4300,7 +4387,7 @@ type EvaluateRequest struct {
 
 func (x *EvaluateRequest) Reset() {
 	*x = EvaluateRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[63]
+	mi := &file_debugrpc_debug_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4312,7 +4399,7 @@ func (x *EvaluateRequest) String() string {
 func (*EvaluateRequest) ProtoMessage() {}
 
 func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[63]
+	mi := &file_debugrpc_debug_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4325,7 +4412,7 @@ func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateRequest.ProtoReflect.Descriptor instead.
 func (*EvaluateRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{63}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *EvaluateRequest) GetExpression() string {
@@ -4370,7 +4457,7 @@ type EvaluateResponse struct {
 
 func (x *EvaluateResponse) Reset() {
 	*x = EvaluateResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[64]
+	mi := &file_debugrpc_debug_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4382,7 +4469,7 @@ func (x *EvaluateResponse) String() string {
 func (*EvaluateResponse) ProtoMessage() {}
 
 func (x *EvaluateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[64]
+	mi := &file_debugrpc_debug_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4395,7 +4482,7 @@ func (x *EvaluateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EvaluateResponse.ProtoReflect.Descriptor instead.
 func (*EvaluateResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{64}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EvaluateResponse) GetResult() string {
@@ -4452,7 +4539,7 @@ type SetExpressionRequest struct {
 
 func (x *SetExpressionRequest) Reset() {
 	*x = SetExpressionRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[65]
+	mi := &file_debugrpc_debug_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4464,7 +4551,7 @@ func (x *SetExpressionRequest) String() string {
 func (*SetExpressionRequest) ProtoMessage() {}
 
 func (x *SetExpressionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[65]
+	mi := &file_debugrpc_debug_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4477,7 +4564,7 @@ func (x *SetExpressionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExpressionRequest.ProtoReflect.Descriptor instead.
 func (*SetExpressionRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{65}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *SetExpressionRequest) GetExpression() string {
@@ -4521,7 +4608,7 @@ type SetExpressionResponse struct {
 
 func (x *SetExpressionResponse) Reset() {
 	*x = SetExpressionResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[66]
+	mi := &file_debugrpc_debug_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4533,7 +4620,7 @@ func (x *SetExpressionResponse) String() string {
 func (*SetExpressionResponse) ProtoMessage() {}
 
 func (x *SetExpressionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[66]
+	mi := &file_debugrpc_debug_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4546,7 +4633,7 @@ func (x *SetExpressionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetExpressionResponse.ProtoReflect.Descriptor instead.
 func (*SetExpressionResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{66}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *SetExpressionResponse) GetValue() string {
@@ -4597,7 +4684,7 @@ type CompletionsRequest struct {
 
 func (x *CompletionsRequest) Reset() {
 	*x = CompletionsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[67]
+	mi := &file_debugrpc_debug_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4609,7 +4696,7 @@ func (x *CompletionsRequest) String() string {
 func (*CompletionsRequest) ProtoMessage() {}
 
 func (x *CompletionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[67]
+	mi := &file_debugrpc_debug_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4622,7 +4709,7 @@ func (x *CompletionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletionsRequest.ProtoReflect.Descriptor instead.
 func (*CompletionsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{67}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *CompletionsRequest) GetFrameId() int32 {
@@ -4669,7 +4756,7 @@ type CompletionsResponse struct {
 
 func (x *CompletionsResponse) Reset() {
 	*x = CompletionsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[68]
+	mi := &file_debugrpc_debug_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4681,7 +4768,7 @@ func (x *CompletionsResponse) String() string {
 func (*CompletionsResponse) ProtoMessage() {}
 
 func (x *CompletionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[68]
+	mi := &file_debugrpc_debug_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4694,7 +4781,7 @@ func (x *CompletionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletionsResponse.ProtoReflect.Descriptor instead.
 func (*CompletionsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{68}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *CompletionsResponse) GetTargets() []*CompletionItem {
@@ -4714,7 +4801,7 @@ type ExceptionInfoRequest struct {
 
 func (x *ExceptionInfoRequest) Reset() {
 	*x = ExceptionInfoRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[69]
+	mi := &file_debugrpc_debug_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4726,7 +4813,7 @@ func (x *ExceptionInfoRequest) String() string {
 func (*ExceptionInfoRequest) ProtoMessage() {}
 
 func (x *ExceptionInfoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[69]
+	mi := &file_debugrpc_debug_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4739,7 +4826,7 @@ func (x *ExceptionInfoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionInfoRequest.ProtoReflect.Descriptor instead.
 func (*ExceptionInfoRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{69}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ExceptionInfoRequest) GetThreadId() int32 {
@@ -4767,7 +4854,7 @@ type ExceptionInfoResponse struct {
 
 func (x *ExceptionInfoResponse) Reset() {
 	*x = ExceptionInfoResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[70]
+	mi := &file_debugrpc_debug_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4779,7 +4866,7 @@ func (x *ExceptionInfoResponse) String() string {
 func (*ExceptionInfoResponse) ProtoMessage() {}
 
 func (x *ExceptionInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[70]
+	mi := &file_debugrpc_debug_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4792,7 +4879,7 @@ func (x *ExceptionInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionInfoResponse.ProtoReflect.Descriptor instead.
 func (*ExceptionInfoResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{70}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *ExceptionInfoResponse) GetExceptionId() string {
@@ -4827,7 +4914,7 @@ type ModulesRequest struct {
 
 func (x *ModulesRequest) Reset() {
 	*x = ModulesRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[71]
+	mi := &file_debugrpc_debug_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4839,7 +4926,7 @@ func (x *ModulesRequest) String() string {
 func (*ModulesRequest) ProtoMessage() {}
 
 func (x *ModulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[71]
+	mi := &file_debugrpc_debug_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4852,7 +4939,7 @@ func (x *ModulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModulesRequest.ProtoReflect.Descriptor instead.
 func (*ModulesRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{71}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ModulesRequest) GetStartModule() int32 {
@@ -4886,7 +4973,7 @@ type ModulesResponse struct {
 
 func (x *ModulesResponse) Reset() {
 	*x = ModulesResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[72]
+	mi := &file_debugrpc_debug_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4898,7 +4985,7 @@ func (x *ModulesResponse) String() string {
 func (*ModulesResponse) ProtoMessage() {}
 
 func (x *ModulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[72]
+	mi := &file_debugrpc_debug_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4911,7 +4998,7 @@ func (x *ModulesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ModulesResponse.ProtoReflect.Descriptor instead.
 func (*ModulesResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{72}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *ModulesResponse) GetModules() []*Module {
@@ -4937,7 +5024,7 @@ type LoadedSourcesRequest struct {
 
 func (x *LoadedSourcesRequest) Reset() {
 	*x = LoadedSourcesRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[73]
+	mi := &file_debugrpc_debug_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4949,7 +5036,7 @@ func (x *LoadedSourcesRequest) String() string {
 func (*LoadedSourcesRequest) ProtoMessage() {}
 
 func (x *LoadedSourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[73]
+	mi := &file_debugrpc_debug_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4962,7 +5049,7 @@ func (x *LoadedSourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoadedSourcesRequest.ProtoReflect.Descriptor instead.
 func (*LoadedSourcesRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{73}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *LoadedSourcesRequest) GetSessionId() string {
@@ -4981,7 +5068,7 @@ type LoadedSourcesResponse struct {
 
 func (x *LoadedSourcesResponse) Reset() {
 	*x = LoadedSourcesResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[74]
+	mi := &file_debugrpc_debug_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4993,7 +5080,7 @@ func (x *LoadedSourcesResponse) String() string {
 func (*LoadedSourcesResponse) ProtoMessage() {}
 
 func (x *LoadedSourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[74]
+	mi := &file_debugrpc_debug_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5006,7 +5093,7 @@ func (x *LoadedSourcesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoadedSourcesResponse.ProtoReflect.Descriptor instead.
 func (*LoadedSourcesResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{74}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *LoadedSourcesResponse) GetSources() []*Source {
@@ -5028,7 +5115,7 @@ type ReadMemoryRequest struct {
 
 func (x *ReadMemoryRequest) Reset() {
 	*x = ReadMemoryRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[75]
+	mi := &file_debugrpc_debug_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5040,7 +5127,7 @@ func (x *ReadMemoryRequest) String() string {
 func (*ReadMemoryRequest) ProtoMessage() {}
 
 func (x *ReadMemoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[75]
+	mi := &file_debugrpc_debug_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5053,7 +5140,7 @@ func (x *ReadMemoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMemoryRequest.ProtoReflect.Descriptor instead.
 func (*ReadMemoryRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{75}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *ReadMemoryRequest) GetMemoryReference() string {
@@ -5095,7 +5182,7 @@ type ReadMemoryResponse struct {
 
 func (x *ReadMemoryResponse) Reset() {
 	*x = ReadMemoryResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[76]
+	mi := &file_debugrpc_debug_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5107,7 +5194,7 @@ func (x *ReadMemoryResponse) String() string {
 func (*ReadMemoryResponse) ProtoMessage() {}
 
 func (x *ReadMemoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[76]
+	mi := &file_debugrpc_debug_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5120,7 +5207,7 @@ func (x *ReadMemoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadMemoryResponse.ProtoReflect.Descriptor instead.
 func (*ReadMemoryResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{76}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ReadMemoryResponse) GetAddress() string {
@@ -5157,7 +5244,7 @@ type WriteMemoryRequest struct {
 
 func (x *WriteMemoryRequest) Reset() {
 	*x = WriteMemoryRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[77]
+	mi := &file_debugrpc_debug_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5169,7 +5256,7 @@ func (x *WriteMemoryRequest) String() string {
 func (*WriteMemoryRequest) ProtoMessage() {}
 
 func (x *WriteMemoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[77]
+	mi := &file_debugrpc_debug_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5182,7 +5269,7 @@ func (x *WriteMemoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteMemoryRequest.ProtoReflect.Descriptor instead.
 func (*WriteMemoryRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{77}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *WriteMemoryRequest) GetMemoryReference() string {
@@ -5230,7 +5317,7 @@ type WriteMemoryResponse struct {
 
 func (x *WriteMemoryResponse) Reset() {
 	*x = WriteMemoryResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[78]
+	mi := &file_debugrpc_debug_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5242,7 +5329,7 @@ func (x *WriteMemoryResponse) String() string {
 func (*WriteMemoryResponse) ProtoMessage() {}
 
 func (x *WriteMemoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[78]
+	mi := &file_debugrpc_debug_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5255,7 +5342,7 @@ func (x *WriteMemoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteMemoryResponse.ProtoReflect.Descriptor instead.
 func (*WriteMemoryResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{78}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *WriteMemoryResponse) GetOffset() int64 {
@@ -5286,7 +5373,7 @@ type DisassembleRequest struct {
 
 func (x *DisassembleRequest) Reset() {
 	*x = DisassembleRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[79]
+	mi := &file_debugrpc_debug_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5298,7 +5385,7 @@ func (x *DisassembleRequest) String() string {
 func (*DisassembleRequest) ProtoMessage() {}
 
 func (x *DisassembleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[79]
+	mi := &file_debugrpc_debug_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5311,7 +5398,7 @@ func (x *DisassembleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisassembleRequest.ProtoReflect.Descriptor instead.
 func (*DisassembleRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{79}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *DisassembleRequest) GetMemoryReference() string {
@@ -5365,7 +5452,7 @@ type DisassembleResponse struct {
 
 func (x *DisassembleResponse) Reset() {
 	*x = DisassembleResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[80]
+	mi := &file_debugrpc_debug_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5377,7 +5464,7 @@ func (x *DisassembleResponse) String() string {
 func (*DisassembleResponse) ProtoMessage() {}
 
 func (x *DisassembleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[80]
+	mi := &file_debugrpc_debug_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5390,7 +5477,7 @@ func (x *DisassembleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisassembleResponse.ProtoReflect.Descriptor instead.
 func (*DisassembleResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{80}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *DisassembleResponse) GetInstructions() []*DisassembledInstruction {
@@ -5412,7 +5499,7 @@ type GotoTargetsRequest struct {
 
 func (x *GotoTargetsRequest) Reset() {
 	*x = GotoTargetsRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[81]
+	mi := &file_debugrpc_debug_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5424,7 +5511,7 @@ func (x *GotoTargetsRequest) String() string {
 func (*GotoTargetsRequest) ProtoMessage() {}
 
 func (x *GotoTargetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[81]
+	mi := &file_debugrpc_debug_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5437,7 +5524,7 @@ func (x *GotoTargetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GotoTargetsRequest.ProtoReflect.Descriptor instead.
 func (*GotoTargetsRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{81}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GotoTargetsRequest) GetSource() *Source {
@@ -5477,7 +5564,7 @@ type GotoTargetsResponse struct {
 
 func (x *GotoTargetsResponse) Reset() {
 	*x = GotoTargetsResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[82]
+	mi := &file_debugrpc_debug_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5489,7 +5576,7 @@ func (x *GotoTargetsResponse) String() string {
 func (*GotoTargetsResponse) ProtoMessage() {}
 
 func (x *GotoTargetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[82]
+	mi := &file_debugrpc_debug_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5502,7 +5589,7 @@ func (x *GotoTargetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GotoTargetsResponse.ProtoReflect.Descriptor instead.
 func (*GotoTargetsResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{82}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GotoTargetsResponse) GetTargets() []*GotoTarget {
@@ -5523,7 +5610,7 @@ type GotoRequest struct {
 
 func (x *GotoRequest) Reset() {
 	*x = GotoRequest{}
-	mi := &file_debugrpc_debug_proto_msgTypes[83]
+	mi := &file_debugrpc_debug_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5535,7 +5622,7 @@ func (x *GotoRequest) String() string {
 func (*GotoRequest) ProtoMessage() {}
 
 func (x *GotoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[83]
+	mi := &file_debugrpc_debug_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5548,7 +5635,7 @@ func (x *GotoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GotoRequest.ProtoReflect.Descriptor instead.
 func (*GotoRequest) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{83}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *GotoRequest) GetThreadId() int32 {
@@ -5580,7 +5667,7 @@ type GotoResponse struct {
 
 func (x *GotoResponse) Reset() {
 	*x = GotoResponse{}
-	mi := &file_debugrpc_debug_proto_msgTypes[84]
+	mi := &file_debugrpc_debug_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5592,7 +5679,7 @@ func (x *GotoResponse) String() string {
 func (*GotoResponse) ProtoMessage() {}
 
 func (x *GotoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[84]
+	mi := &file_debugrpc_debug_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5605,7 +5692,7 @@ func (x *GotoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GotoResponse.ProtoReflect.Descriptor instead.
 func (*GotoResponse) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{84}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{85}
 }
 
 type Event struct {
@@ -5618,7 +5705,7 @@ type Event struct {
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_debugrpc_debug_proto_msgTypes[85]
+	mi := &file_debugrpc_debug_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5630,7 +5717,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_debugrpc_debug_proto_msgTypes[85]
+	mi := &file_debugrpc_debug_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5643,7 +5730,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_debugrpc_debug_proto_rawDescGZIP(), []int{85}
+	return file_debugrpc_debug_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *Event) GetEvent() string {
@@ -5832,7 +5919,11 @@ const file_debugrpc_debug_proto_rawDesc = "" +
 	")supports_single_thread_execution_requests\x18% \x01(\bR%supportsSingleThreadExecutionRequests\"b\n" +
 	"\x14CreateSessionRequest\x12\x17\n" +
 	"\alang_id\x18\x01 \x01(\tR\x06langId\x121\n" +
-	"\x06client\x18\x02 \x01(\v2\x19.debug.ClientCapabilitiesR\x06client\"\x89\x05\n" +
+	"\x06client\x18\x02 \x01(\v2\x19.debug.ClientCapabilitiesR\x06client\"\x83\x01\n" +
+	"\x1bCreateSessionConnectRequest\x12\x17\n" +
+	"\alang_id\x18\x01 \x01(\tR\x06langId\x12\x18\n" +
+	"\aaddress\x18\x02 \x01(\tR\aaddress\x121\n" +
+	"\x06client\x18\x03 \x01(\v2\x19.debug.ClientCapabilitiesR\x06client\"\x89\x05\n" +
 	"\x12ClientCapabilities\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x1f\n" +
 	"\vclient_name\x18\x02 \x01(\tR\n" +
@@ -5860,23 +5951,25 @@ const file_debugrpc_debug_proto_rawDesc = "" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x127\n" +
 	"\fcapabilities\x18\x02 \x01(\v2\x13.debug.CapabilitiesR\fcapabilities\"'\n" +
 	"\rSessionClosed\x12\x16\n" +
-	"\x06reason\x18\x01 \x01(\tR\x06reason\"\x96\x02\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\"\xac\x02\n" +
 	"\rLaunchRequest\x12\x18\n" +
 	"\aprogram\x18\x01 \x01(\tR\aprogram\x12\x12\n" +
 	"\x04args\x18\x02 \x03(\tR\x04args\x12\x10\n" +
 	"\x03cwd\x18\x03 \x01(\tR\x03cwd\x12/\n" +
 	"\x03env\x18\x04 \x03(\v2\x1d.debug.LaunchRequest.EnvEntryR\x03env\x12\"\n" +
 	"\rstop_on_entry\x18\x05 \x01(\bR\vstopOnEntry\x12\x19\n" +
-	"\bno_debug\x18\x06 \x01(\bR\anoDebug\x12\x1d\n" +
+	"\bno_debug\x18\x06 \x01(\bR\anoDebug\x12\x14\n" +
+	"\x05extra\x18\a \x01(\fR\x05extra\x12\x1d\n" +
 	"\n" +
 	"session_id\x18d \x01(\tR\tsessionId\x1a6\n" +
 	"\bEnvEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x10\n" +
-	"\x0eLaunchResponse\"Z\n" +
+	"\x0eLaunchResponse\"p\n" +
 	"\rAttachRequest\x12\x10\n" +
 	"\x03pid\x18\x01 \x01(\x05R\x03pid\x12\x18\n" +
-	"\aprogram\x18\x02 \x01(\tR\aprogram\x12\x1d\n" +
+	"\aprogram\x18\x02 \x01(\tR\aprogram\x12\x14\n" +
+	"\x05extra\x18\x03 \x01(\fR\x05extra\x12\x1d\n" +
 	"\n" +
 	"session_id\x18d \x01(\tR\tsessionId\"\x10\n" +
 	"\x0eAttachResponse\"9\n" +
@@ -6123,9 +6216,10 @@ const file_debugrpc_debug_proto_rawDesc = "" +
 	"\fGotoResponse\"1\n" +
 	"\x05Event\x12\x14\n" +
 	"\x05event\x18\x01 \x01(\tR\x05event\x12\x12\n" +
-	"\x04body\x18\x02 \x01(\fR\x04body2\xec\x11\n" +
+	"\x04body\x18\x02 \x01(\fR\x04body2\xbf\x12\n" +
 	"\bDebugger\x12C\n" +
-	"\rCreateSession\x12\x1b.debug.CreateSessionRequest\x1a\x13.debug.SessionEvent0\x01\x125\n" +
+	"\rCreateSession\x12\x1b.debug.CreateSessionRequest\x1a\x13.debug.SessionEvent0\x01\x12Q\n" +
+	"\x14CreateSessionConnect\x12\".debug.CreateSessionConnectRequest\x1a\x13.debug.SessionEvent0\x01\x125\n" +
 	"\x06Launch\x12\x14.debug.LaunchRequest\x1a\x15.debug.LaunchResponse\x125\n" +
 	"\x06Attach\x12\x14.debug.AttachRequest\x1a\x15.debug.AttachResponse\x12V\n" +
 	"\x11ConfigurationDone\x12\x1f.debug.ConfigurationDoneRequest\x1a .debug.ConfigurationDoneResponse\x12A\n" +
@@ -6175,7 +6269,7 @@ func file_debugrpc_debug_proto_rawDescGZIP() []byte {
 	return file_debugrpc_debug_proto_rawDescData
 }
 
-var file_debugrpc_debug_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
+var file_debugrpc_debug_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
 var file_debugrpc_debug_proto_goTypes = []any{
 	(*Source)(nil),                          // 0: debug.Source
 	(*SourceBreakpoint)(nil),                // 1: debug.SourceBreakpoint
@@ -6192,78 +6286,79 @@ var file_debugrpc_debug_proto_goTypes = []any{
 	(*ExceptionBreakpointsFilter)(nil),      // 12: debug.ExceptionBreakpointsFilter
 	(*Capabilities)(nil),                    // 13: debug.Capabilities
 	(*CreateSessionRequest)(nil),            // 14: debug.CreateSessionRequest
-	(*ClientCapabilities)(nil),              // 15: debug.ClientCapabilities
-	(*SessionEvent)(nil),                    // 16: debug.SessionEvent
-	(*SessionOpened)(nil),                   // 17: debug.SessionOpened
-	(*SessionClosed)(nil),                   // 18: debug.SessionClosed
-	(*LaunchRequest)(nil),                   // 19: debug.LaunchRequest
-	(*LaunchResponse)(nil),                  // 20: debug.LaunchResponse
-	(*AttachRequest)(nil),                   // 21: debug.AttachRequest
-	(*AttachResponse)(nil),                  // 22: debug.AttachResponse
-	(*ConfigurationDoneRequest)(nil),        // 23: debug.ConfigurationDoneRequest
-	(*ConfigurationDoneResponse)(nil),       // 24: debug.ConfigurationDoneResponse
-	(*DisconnectRequest)(nil),               // 25: debug.DisconnectRequest
-	(*DisconnectResponse)(nil),              // 26: debug.DisconnectResponse
-	(*TerminateRequest)(nil),                // 27: debug.TerminateRequest
-	(*TerminateResponse)(nil),               // 28: debug.TerminateResponse
-	(*RestartRequest)(nil),                  // 29: debug.RestartRequest
-	(*RestartResponse)(nil),                 // 30: debug.RestartResponse
-	(*SetBreakpointsRequest)(nil),           // 31: debug.SetBreakpointsRequest
-	(*SetBreakpointsResponse)(nil),          // 32: debug.SetBreakpointsResponse
-	(*SetFunctionBreakpointsRequest)(nil),   // 33: debug.SetFunctionBreakpointsRequest
-	(*SetFunctionBreakpointsResponse)(nil),  // 34: debug.SetFunctionBreakpointsResponse
-	(*SetExceptionBreakpointsRequest)(nil),  // 35: debug.SetExceptionBreakpointsRequest
-	(*SetExceptionBreakpointsResponse)(nil), // 36: debug.SetExceptionBreakpointsResponse
-	(*ContinueRequest)(nil),                 // 37: debug.ContinueRequest
-	(*ContinueResponse)(nil),                // 38: debug.ContinueResponse
-	(*NextRequest)(nil),                     // 39: debug.NextRequest
-	(*NextResponse)(nil),                    // 40: debug.NextResponse
-	(*StepInRequest)(nil),                   // 41: debug.StepInRequest
-	(*StepInResponse)(nil),                  // 42: debug.StepInResponse
-	(*StepOutRequest)(nil),                  // 43: debug.StepOutRequest
-	(*StepOutResponse)(nil),                 // 44: debug.StepOutResponse
-	(*StepBackRequest)(nil),                 // 45: debug.StepBackRequest
-	(*StepBackResponse)(nil),                // 46: debug.StepBackResponse
-	(*ReverseContinueRequest)(nil),          // 47: debug.ReverseContinueRequest
-	(*ReverseContinueResponse)(nil),         // 48: debug.ReverseContinueResponse
-	(*PauseRequest)(nil),                    // 49: debug.PauseRequest
-	(*PauseResponse)(nil),                   // 50: debug.PauseResponse
-	(*ThreadsRequest)(nil),                  // 51: debug.ThreadsRequest
-	(*ThreadsResponse)(nil),                 // 52: debug.ThreadsResponse
-	(*StackTraceRequest)(nil),               // 53: debug.StackTraceRequest
-	(*StackTraceResponse)(nil),              // 54: debug.StackTraceResponse
-	(*ScopesRequest)(nil),                   // 55: debug.ScopesRequest
-	(*ScopesResponse)(nil),                  // 56: debug.ScopesResponse
-	(*VariablesRequest)(nil),                // 57: debug.VariablesRequest
-	(*VariablesResponse)(nil),               // 58: debug.VariablesResponse
-	(*SetVariableRequest)(nil),              // 59: debug.SetVariableRequest
-	(*SetVariableResponse)(nil),             // 60: debug.SetVariableResponse
-	(*SourceRequest)(nil),                   // 61: debug.SourceRequest
-	(*SourceResponse)(nil),                  // 62: debug.SourceResponse
-	(*EvaluateRequest)(nil),                 // 63: debug.EvaluateRequest
-	(*EvaluateResponse)(nil),                // 64: debug.EvaluateResponse
-	(*SetExpressionRequest)(nil),            // 65: debug.SetExpressionRequest
-	(*SetExpressionResponse)(nil),           // 66: debug.SetExpressionResponse
-	(*CompletionsRequest)(nil),              // 67: debug.CompletionsRequest
-	(*CompletionsResponse)(nil),             // 68: debug.CompletionsResponse
-	(*ExceptionInfoRequest)(nil),            // 69: debug.ExceptionInfoRequest
-	(*ExceptionInfoResponse)(nil),           // 70: debug.ExceptionInfoResponse
-	(*ModulesRequest)(nil),                  // 71: debug.ModulesRequest
-	(*ModulesResponse)(nil),                 // 72: debug.ModulesResponse
-	(*LoadedSourcesRequest)(nil),            // 73: debug.LoadedSourcesRequest
-	(*LoadedSourcesResponse)(nil),           // 74: debug.LoadedSourcesResponse
-	(*ReadMemoryRequest)(nil),               // 75: debug.ReadMemoryRequest
-	(*ReadMemoryResponse)(nil),              // 76: debug.ReadMemoryResponse
-	(*WriteMemoryRequest)(nil),              // 77: debug.WriteMemoryRequest
-	(*WriteMemoryResponse)(nil),             // 78: debug.WriteMemoryResponse
-	(*DisassembleRequest)(nil),              // 79: debug.DisassembleRequest
-	(*DisassembleResponse)(nil),             // 80: debug.DisassembleResponse
-	(*GotoTargetsRequest)(nil),              // 81: debug.GotoTargetsRequest
-	(*GotoTargetsResponse)(nil),             // 82: debug.GotoTargetsResponse
-	(*GotoRequest)(nil),                     // 83: debug.GotoRequest
-	(*GotoResponse)(nil),                    // 84: debug.GotoResponse
-	(*Event)(nil),                           // 85: debug.Event
-	nil,                                     // 86: debug.LaunchRequest.EnvEntry
+	(*CreateSessionConnectRequest)(nil),     // 15: debug.CreateSessionConnectRequest
+	(*ClientCapabilities)(nil),              // 16: debug.ClientCapabilities
+	(*SessionEvent)(nil),                    // 17: debug.SessionEvent
+	(*SessionOpened)(nil),                   // 18: debug.SessionOpened
+	(*SessionClosed)(nil),                   // 19: debug.SessionClosed
+	(*LaunchRequest)(nil),                   // 20: debug.LaunchRequest
+	(*LaunchResponse)(nil),                  // 21: debug.LaunchResponse
+	(*AttachRequest)(nil),                   // 22: debug.AttachRequest
+	(*AttachResponse)(nil),                  // 23: debug.AttachResponse
+	(*ConfigurationDoneRequest)(nil),        // 24: debug.ConfigurationDoneRequest
+	(*ConfigurationDoneResponse)(nil),       // 25: debug.ConfigurationDoneResponse
+	(*DisconnectRequest)(nil),               // 26: debug.DisconnectRequest
+	(*DisconnectResponse)(nil),              // 27: debug.DisconnectResponse
+	(*TerminateRequest)(nil),                // 28: debug.TerminateRequest
+	(*TerminateResponse)(nil),               // 29: debug.TerminateResponse
+	(*RestartRequest)(nil),                  // 30: debug.RestartRequest
+	(*RestartResponse)(nil),                 // 31: debug.RestartResponse
+	(*SetBreakpointsRequest)(nil),           // 32: debug.SetBreakpointsRequest
+	(*SetBreakpointsResponse)(nil),          // 33: debug.SetBreakpointsResponse
+	(*SetFunctionBreakpointsRequest)(nil),   // 34: debug.SetFunctionBreakpointsRequest
+	(*SetFunctionBreakpointsResponse)(nil),  // 35: debug.SetFunctionBreakpointsResponse
+	(*SetExceptionBreakpointsRequest)(nil),  // 36: debug.SetExceptionBreakpointsRequest
+	(*SetExceptionBreakpointsResponse)(nil), // 37: debug.SetExceptionBreakpointsResponse
+	(*ContinueRequest)(nil),                 // 38: debug.ContinueRequest
+	(*ContinueResponse)(nil),                // 39: debug.ContinueResponse
+	(*NextRequest)(nil),                     // 40: debug.NextRequest
+	(*NextResponse)(nil),                    // 41: debug.NextResponse
+	(*StepInRequest)(nil),                   // 42: debug.StepInRequest
+	(*StepInResponse)(nil),                  // 43: debug.StepInResponse
+	(*StepOutRequest)(nil),                  // 44: debug.StepOutRequest
+	(*StepOutResponse)(nil),                 // 45: debug.StepOutResponse
+	(*StepBackRequest)(nil),                 // 46: debug.StepBackRequest
+	(*StepBackResponse)(nil),                // 47: debug.StepBackResponse
+	(*ReverseContinueRequest)(nil),          // 48: debug.ReverseContinueRequest
+	(*ReverseContinueResponse)(nil),         // 49: debug.ReverseContinueResponse
+	(*PauseRequest)(nil),                    // 50: debug.PauseRequest
+	(*PauseResponse)(nil),                   // 51: debug.PauseResponse
+	(*ThreadsRequest)(nil),                  // 52: debug.ThreadsRequest
+	(*ThreadsResponse)(nil),                 // 53: debug.ThreadsResponse
+	(*StackTraceRequest)(nil),               // 54: debug.StackTraceRequest
+	(*StackTraceResponse)(nil),              // 55: debug.StackTraceResponse
+	(*ScopesRequest)(nil),                   // 56: debug.ScopesRequest
+	(*ScopesResponse)(nil),                  // 57: debug.ScopesResponse
+	(*VariablesRequest)(nil),                // 58: debug.VariablesRequest
+	(*VariablesResponse)(nil),               // 59: debug.VariablesResponse
+	(*SetVariableRequest)(nil),              // 60: debug.SetVariableRequest
+	(*SetVariableResponse)(nil),             // 61: debug.SetVariableResponse
+	(*SourceRequest)(nil),                   // 62: debug.SourceRequest
+	(*SourceResponse)(nil),                  // 63: debug.SourceResponse
+	(*EvaluateRequest)(nil),                 // 64: debug.EvaluateRequest
+	(*EvaluateResponse)(nil),                // 65: debug.EvaluateResponse
+	(*SetExpressionRequest)(nil),            // 66: debug.SetExpressionRequest
+	(*SetExpressionResponse)(nil),           // 67: debug.SetExpressionResponse
+	(*CompletionsRequest)(nil),              // 68: debug.CompletionsRequest
+	(*CompletionsResponse)(nil),             // 69: debug.CompletionsResponse
+	(*ExceptionInfoRequest)(nil),            // 70: debug.ExceptionInfoRequest
+	(*ExceptionInfoResponse)(nil),           // 71: debug.ExceptionInfoResponse
+	(*ModulesRequest)(nil),                  // 72: debug.ModulesRequest
+	(*ModulesResponse)(nil),                 // 73: debug.ModulesResponse
+	(*LoadedSourcesRequest)(nil),            // 74: debug.LoadedSourcesRequest
+	(*LoadedSourcesResponse)(nil),           // 75: debug.LoadedSourcesResponse
+	(*ReadMemoryRequest)(nil),               // 76: debug.ReadMemoryRequest
+	(*ReadMemoryResponse)(nil),              // 77: debug.ReadMemoryResponse
+	(*WriteMemoryRequest)(nil),              // 78: debug.WriteMemoryRequest
+	(*WriteMemoryResponse)(nil),             // 79: debug.WriteMemoryResponse
+	(*DisassembleRequest)(nil),              // 80: debug.DisassembleRequest
+	(*DisassembleResponse)(nil),             // 81: debug.DisassembleResponse
+	(*GotoTargetsRequest)(nil),              // 82: debug.GotoTargetsRequest
+	(*GotoTargetsResponse)(nil),             // 83: debug.GotoTargetsResponse
+	(*GotoRequest)(nil),                     // 84: debug.GotoRequest
+	(*GotoResponse)(nil),                    // 85: debug.GotoResponse
+	(*Event)(nil),                           // 86: debug.Event
+	nil,                                     // 87: debug.LaunchRequest.EnvEntry
 }
 var file_debugrpc_debug_proto_depIdxs = []int32{
 	0,  // 0: debug.Source.sources:type_name -> debug.Source
@@ -6272,102 +6367,105 @@ var file_debugrpc_debug_proto_depIdxs = []int32{
 	0,  // 3: debug.Scope.source:type_name -> debug.Source
 	0,  // 4: debug.DisassembledInstruction.location:type_name -> debug.Source
 	12, // 5: debug.Capabilities.exception_breakpoint_filters:type_name -> debug.ExceptionBreakpointsFilter
-	15, // 6: debug.CreateSessionRequest.client:type_name -> debug.ClientCapabilities
-	17, // 7: debug.SessionEvent.opened:type_name -> debug.SessionOpened
-	85, // 8: debug.SessionEvent.dap_event:type_name -> debug.Event
-	18, // 9: debug.SessionEvent.closed:type_name -> debug.SessionClosed
-	13, // 10: debug.SessionOpened.capabilities:type_name -> debug.Capabilities
-	86, // 11: debug.LaunchRequest.env:type_name -> debug.LaunchRequest.EnvEntry
-	0,  // 12: debug.SetBreakpointsRequest.source:type_name -> debug.Source
-	1,  // 13: debug.SetBreakpointsRequest.breakpoints:type_name -> debug.SourceBreakpoint
-	3,  // 14: debug.SetBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
-	2,  // 15: debug.SetFunctionBreakpointsRequest.breakpoints:type_name -> debug.FunctionBreakpoint
-	3,  // 16: debug.SetFunctionBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
-	3,  // 17: debug.SetExceptionBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
-	4,  // 18: debug.ThreadsResponse.threads:type_name -> debug.Thread
-	5,  // 19: debug.StackTraceResponse.stack_frames:type_name -> debug.StackFrame
-	6,  // 20: debug.ScopesResponse.scopes:type_name -> debug.Scope
-	7,  // 21: debug.VariablesResponse.variables:type_name -> debug.Variable
-	0,  // 22: debug.SourceRequest.source:type_name -> debug.Source
-	11, // 23: debug.CompletionsResponse.targets:type_name -> debug.CompletionItem
-	10, // 24: debug.ModulesResponse.modules:type_name -> debug.Module
-	0,  // 25: debug.LoadedSourcesResponse.sources:type_name -> debug.Source
-	8,  // 26: debug.DisassembleResponse.instructions:type_name -> debug.DisassembledInstruction
-	0,  // 27: debug.GotoTargetsRequest.source:type_name -> debug.Source
-	9,  // 28: debug.GotoTargetsResponse.targets:type_name -> debug.GotoTarget
-	14, // 29: debug.Debugger.CreateSession:input_type -> debug.CreateSessionRequest
-	19, // 30: debug.Debugger.Launch:input_type -> debug.LaunchRequest
-	21, // 31: debug.Debugger.Attach:input_type -> debug.AttachRequest
-	23, // 32: debug.Debugger.ConfigurationDone:input_type -> debug.ConfigurationDoneRequest
-	25, // 33: debug.Debugger.Disconnect:input_type -> debug.DisconnectRequest
-	27, // 34: debug.Debugger.Terminate:input_type -> debug.TerminateRequest
-	29, // 35: debug.Debugger.Restart:input_type -> debug.RestartRequest
-	31, // 36: debug.Debugger.SetBreakpoints:input_type -> debug.SetBreakpointsRequest
-	33, // 37: debug.Debugger.SetFunctionBreakpoints:input_type -> debug.SetFunctionBreakpointsRequest
-	35, // 38: debug.Debugger.SetExceptionBreakpoints:input_type -> debug.SetExceptionBreakpointsRequest
-	37, // 39: debug.Debugger.Continue:input_type -> debug.ContinueRequest
-	39, // 40: debug.Debugger.Next:input_type -> debug.NextRequest
-	41, // 41: debug.Debugger.StepIn:input_type -> debug.StepInRequest
-	43, // 42: debug.Debugger.StepOut:input_type -> debug.StepOutRequest
-	45, // 43: debug.Debugger.StepBack:input_type -> debug.StepBackRequest
-	47, // 44: debug.Debugger.ReverseContinue:input_type -> debug.ReverseContinueRequest
-	49, // 45: debug.Debugger.Pause:input_type -> debug.PauseRequest
-	51, // 46: debug.Debugger.Threads:input_type -> debug.ThreadsRequest
-	53, // 47: debug.Debugger.StackTrace:input_type -> debug.StackTraceRequest
-	55, // 48: debug.Debugger.Scopes:input_type -> debug.ScopesRequest
-	57, // 49: debug.Debugger.Variables:input_type -> debug.VariablesRequest
-	59, // 50: debug.Debugger.SetVariable:input_type -> debug.SetVariableRequest
-	61, // 51: debug.Debugger.Source:input_type -> debug.SourceRequest
-	63, // 52: debug.Debugger.Evaluate:input_type -> debug.EvaluateRequest
-	65, // 53: debug.Debugger.SetExpression:input_type -> debug.SetExpressionRequest
-	67, // 54: debug.Debugger.Completions:input_type -> debug.CompletionsRequest
-	69, // 55: debug.Debugger.ExceptionInfo:input_type -> debug.ExceptionInfoRequest
-	71, // 56: debug.Debugger.Modules:input_type -> debug.ModulesRequest
-	73, // 57: debug.Debugger.LoadedSources:input_type -> debug.LoadedSourcesRequest
-	75, // 58: debug.Debugger.ReadMemory:input_type -> debug.ReadMemoryRequest
-	77, // 59: debug.Debugger.WriteMemory:input_type -> debug.WriteMemoryRequest
-	79, // 60: debug.Debugger.Disassemble:input_type -> debug.DisassembleRequest
-	81, // 61: debug.Debugger.GotoTargets:input_type -> debug.GotoTargetsRequest
-	83, // 62: debug.Debugger.Goto:input_type -> debug.GotoRequest
-	16, // 63: debug.Debugger.CreateSession:output_type -> debug.SessionEvent
-	20, // 64: debug.Debugger.Launch:output_type -> debug.LaunchResponse
-	22, // 65: debug.Debugger.Attach:output_type -> debug.AttachResponse
-	24, // 66: debug.Debugger.ConfigurationDone:output_type -> debug.ConfigurationDoneResponse
-	26, // 67: debug.Debugger.Disconnect:output_type -> debug.DisconnectResponse
-	28, // 68: debug.Debugger.Terminate:output_type -> debug.TerminateResponse
-	30, // 69: debug.Debugger.Restart:output_type -> debug.RestartResponse
-	32, // 70: debug.Debugger.SetBreakpoints:output_type -> debug.SetBreakpointsResponse
-	34, // 71: debug.Debugger.SetFunctionBreakpoints:output_type -> debug.SetFunctionBreakpointsResponse
-	36, // 72: debug.Debugger.SetExceptionBreakpoints:output_type -> debug.SetExceptionBreakpointsResponse
-	38, // 73: debug.Debugger.Continue:output_type -> debug.ContinueResponse
-	40, // 74: debug.Debugger.Next:output_type -> debug.NextResponse
-	42, // 75: debug.Debugger.StepIn:output_type -> debug.StepInResponse
-	44, // 76: debug.Debugger.StepOut:output_type -> debug.StepOutResponse
-	46, // 77: debug.Debugger.StepBack:output_type -> debug.StepBackResponse
-	48, // 78: debug.Debugger.ReverseContinue:output_type -> debug.ReverseContinueResponse
-	50, // 79: debug.Debugger.Pause:output_type -> debug.PauseResponse
-	52, // 80: debug.Debugger.Threads:output_type -> debug.ThreadsResponse
-	54, // 81: debug.Debugger.StackTrace:output_type -> debug.StackTraceResponse
-	56, // 82: debug.Debugger.Scopes:output_type -> debug.ScopesResponse
-	58, // 83: debug.Debugger.Variables:output_type -> debug.VariablesResponse
-	60, // 84: debug.Debugger.SetVariable:output_type -> debug.SetVariableResponse
-	62, // 85: debug.Debugger.Source:output_type -> debug.SourceResponse
-	64, // 86: debug.Debugger.Evaluate:output_type -> debug.EvaluateResponse
-	66, // 87: debug.Debugger.SetExpression:output_type -> debug.SetExpressionResponse
-	68, // 88: debug.Debugger.Completions:output_type -> debug.CompletionsResponse
-	70, // 89: debug.Debugger.ExceptionInfo:output_type -> debug.ExceptionInfoResponse
-	72, // 90: debug.Debugger.Modules:output_type -> debug.ModulesResponse
-	74, // 91: debug.Debugger.LoadedSources:output_type -> debug.LoadedSourcesResponse
-	76, // 92: debug.Debugger.ReadMemory:output_type -> debug.ReadMemoryResponse
-	78, // 93: debug.Debugger.WriteMemory:output_type -> debug.WriteMemoryResponse
-	80, // 94: debug.Debugger.Disassemble:output_type -> debug.DisassembleResponse
-	82, // 95: debug.Debugger.GotoTargets:output_type -> debug.GotoTargetsResponse
-	84, // 96: debug.Debugger.Goto:output_type -> debug.GotoResponse
-	63, // [63:97] is the sub-list for method output_type
-	29, // [29:63] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	16, // 6: debug.CreateSessionRequest.client:type_name -> debug.ClientCapabilities
+	16, // 7: debug.CreateSessionConnectRequest.client:type_name -> debug.ClientCapabilities
+	18, // 8: debug.SessionEvent.opened:type_name -> debug.SessionOpened
+	86, // 9: debug.SessionEvent.dap_event:type_name -> debug.Event
+	19, // 10: debug.SessionEvent.closed:type_name -> debug.SessionClosed
+	13, // 11: debug.SessionOpened.capabilities:type_name -> debug.Capabilities
+	87, // 12: debug.LaunchRequest.env:type_name -> debug.LaunchRequest.EnvEntry
+	0,  // 13: debug.SetBreakpointsRequest.source:type_name -> debug.Source
+	1,  // 14: debug.SetBreakpointsRequest.breakpoints:type_name -> debug.SourceBreakpoint
+	3,  // 15: debug.SetBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
+	2,  // 16: debug.SetFunctionBreakpointsRequest.breakpoints:type_name -> debug.FunctionBreakpoint
+	3,  // 17: debug.SetFunctionBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
+	3,  // 18: debug.SetExceptionBreakpointsResponse.breakpoints:type_name -> debug.Breakpoint
+	4,  // 19: debug.ThreadsResponse.threads:type_name -> debug.Thread
+	5,  // 20: debug.StackTraceResponse.stack_frames:type_name -> debug.StackFrame
+	6,  // 21: debug.ScopesResponse.scopes:type_name -> debug.Scope
+	7,  // 22: debug.VariablesResponse.variables:type_name -> debug.Variable
+	0,  // 23: debug.SourceRequest.source:type_name -> debug.Source
+	11, // 24: debug.CompletionsResponse.targets:type_name -> debug.CompletionItem
+	10, // 25: debug.ModulesResponse.modules:type_name -> debug.Module
+	0,  // 26: debug.LoadedSourcesResponse.sources:type_name -> debug.Source
+	8,  // 27: debug.DisassembleResponse.instructions:type_name -> debug.DisassembledInstruction
+	0,  // 28: debug.GotoTargetsRequest.source:type_name -> debug.Source
+	9,  // 29: debug.GotoTargetsResponse.targets:type_name -> debug.GotoTarget
+	14, // 30: debug.Debugger.CreateSession:input_type -> debug.CreateSessionRequest
+	15, // 31: debug.Debugger.CreateSessionConnect:input_type -> debug.CreateSessionConnectRequest
+	20, // 32: debug.Debugger.Launch:input_type -> debug.LaunchRequest
+	22, // 33: debug.Debugger.Attach:input_type -> debug.AttachRequest
+	24, // 34: debug.Debugger.ConfigurationDone:input_type -> debug.ConfigurationDoneRequest
+	26, // 35: debug.Debugger.Disconnect:input_type -> debug.DisconnectRequest
+	28, // 36: debug.Debugger.Terminate:input_type -> debug.TerminateRequest
+	30, // 37: debug.Debugger.Restart:input_type -> debug.RestartRequest
+	32, // 38: debug.Debugger.SetBreakpoints:input_type -> debug.SetBreakpointsRequest
+	34, // 39: debug.Debugger.SetFunctionBreakpoints:input_type -> debug.SetFunctionBreakpointsRequest
+	36, // 40: debug.Debugger.SetExceptionBreakpoints:input_type -> debug.SetExceptionBreakpointsRequest
+	38, // 41: debug.Debugger.Continue:input_type -> debug.ContinueRequest
+	40, // 42: debug.Debugger.Next:input_type -> debug.NextRequest
+	42, // 43: debug.Debugger.StepIn:input_type -> debug.StepInRequest
+	44, // 44: debug.Debugger.StepOut:input_type -> debug.StepOutRequest
+	46, // 45: debug.Debugger.StepBack:input_type -> debug.StepBackRequest
+	48, // 46: debug.Debugger.ReverseContinue:input_type -> debug.ReverseContinueRequest
+	50, // 47: debug.Debugger.Pause:input_type -> debug.PauseRequest
+	52, // 48: debug.Debugger.Threads:input_type -> debug.ThreadsRequest
+	54, // 49: debug.Debugger.StackTrace:input_type -> debug.StackTraceRequest
+	56, // 50: debug.Debugger.Scopes:input_type -> debug.ScopesRequest
+	58, // 51: debug.Debugger.Variables:input_type -> debug.VariablesRequest
+	60, // 52: debug.Debugger.SetVariable:input_type -> debug.SetVariableRequest
+	62, // 53: debug.Debugger.Source:input_type -> debug.SourceRequest
+	64, // 54: debug.Debugger.Evaluate:input_type -> debug.EvaluateRequest
+	66, // 55: debug.Debugger.SetExpression:input_type -> debug.SetExpressionRequest
+	68, // 56: debug.Debugger.Completions:input_type -> debug.CompletionsRequest
+	70, // 57: debug.Debugger.ExceptionInfo:input_type -> debug.ExceptionInfoRequest
+	72, // 58: debug.Debugger.Modules:input_type -> debug.ModulesRequest
+	74, // 59: debug.Debugger.LoadedSources:input_type -> debug.LoadedSourcesRequest
+	76, // 60: debug.Debugger.ReadMemory:input_type -> debug.ReadMemoryRequest
+	78, // 61: debug.Debugger.WriteMemory:input_type -> debug.WriteMemoryRequest
+	80, // 62: debug.Debugger.Disassemble:input_type -> debug.DisassembleRequest
+	82, // 63: debug.Debugger.GotoTargets:input_type -> debug.GotoTargetsRequest
+	84, // 64: debug.Debugger.Goto:input_type -> debug.GotoRequest
+	17, // 65: debug.Debugger.CreateSession:output_type -> debug.SessionEvent
+	17, // 66: debug.Debugger.CreateSessionConnect:output_type -> debug.SessionEvent
+	21, // 67: debug.Debugger.Launch:output_type -> debug.LaunchResponse
+	23, // 68: debug.Debugger.Attach:output_type -> debug.AttachResponse
+	25, // 69: debug.Debugger.ConfigurationDone:output_type -> debug.ConfigurationDoneResponse
+	27, // 70: debug.Debugger.Disconnect:output_type -> debug.DisconnectResponse
+	29, // 71: debug.Debugger.Terminate:output_type -> debug.TerminateResponse
+	31, // 72: debug.Debugger.Restart:output_type -> debug.RestartResponse
+	33, // 73: debug.Debugger.SetBreakpoints:output_type -> debug.SetBreakpointsResponse
+	35, // 74: debug.Debugger.SetFunctionBreakpoints:output_type -> debug.SetFunctionBreakpointsResponse
+	37, // 75: debug.Debugger.SetExceptionBreakpoints:output_type -> debug.SetExceptionBreakpointsResponse
+	39, // 76: debug.Debugger.Continue:output_type -> debug.ContinueResponse
+	41, // 77: debug.Debugger.Next:output_type -> debug.NextResponse
+	43, // 78: debug.Debugger.StepIn:output_type -> debug.StepInResponse
+	45, // 79: debug.Debugger.StepOut:output_type -> debug.StepOutResponse
+	47, // 80: debug.Debugger.StepBack:output_type -> debug.StepBackResponse
+	49, // 81: debug.Debugger.ReverseContinue:output_type -> debug.ReverseContinueResponse
+	51, // 82: debug.Debugger.Pause:output_type -> debug.PauseResponse
+	53, // 83: debug.Debugger.Threads:output_type -> debug.ThreadsResponse
+	55, // 84: debug.Debugger.StackTrace:output_type -> debug.StackTraceResponse
+	57, // 85: debug.Debugger.Scopes:output_type -> debug.ScopesResponse
+	59, // 86: debug.Debugger.Variables:output_type -> debug.VariablesResponse
+	61, // 87: debug.Debugger.SetVariable:output_type -> debug.SetVariableResponse
+	63, // 88: debug.Debugger.Source:output_type -> debug.SourceResponse
+	65, // 89: debug.Debugger.Evaluate:output_type -> debug.EvaluateResponse
+	67, // 90: debug.Debugger.SetExpression:output_type -> debug.SetExpressionResponse
+	69, // 91: debug.Debugger.Completions:output_type -> debug.CompletionsResponse
+	71, // 92: debug.Debugger.ExceptionInfo:output_type -> debug.ExceptionInfoResponse
+	73, // 93: debug.Debugger.Modules:output_type -> debug.ModulesResponse
+	75, // 94: debug.Debugger.LoadedSources:output_type -> debug.LoadedSourcesResponse
+	77, // 95: debug.Debugger.ReadMemory:output_type -> debug.ReadMemoryResponse
+	79, // 96: debug.Debugger.WriteMemory:output_type -> debug.WriteMemoryResponse
+	81, // 97: debug.Debugger.Disassemble:output_type -> debug.DisassembleResponse
+	83, // 98: debug.Debugger.GotoTargets:output_type -> debug.GotoTargetsResponse
+	85, // 99: debug.Debugger.Goto:output_type -> debug.GotoResponse
+	65, // [65:100] is the sub-list for method output_type
+	30, // [30:65] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_debugrpc_debug_proto_init() }
@@ -6375,7 +6473,7 @@ func file_debugrpc_debug_proto_init() {
 	if File_debugrpc_debug_proto != nil {
 		return
 	}
-	file_debugrpc_debug_proto_msgTypes[16].OneofWrappers = []any{
+	file_debugrpc_debug_proto_msgTypes[17].OneofWrappers = []any{
 		(*SessionEvent_Opened)(nil),
 		(*SessionEvent_DapEvent)(nil),
 		(*SessionEvent_Closed)(nil),
@@ -6386,7 +6484,7 @@ func file_debugrpc_debug_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_debugrpc_debug_proto_rawDesc), len(file_debugrpc_debug_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   87,
+			NumMessages:   88,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

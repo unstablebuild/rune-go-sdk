@@ -103,6 +103,19 @@ type Debugger interface {
 		client ClientCapabilities, subscriber EventSubscriber,
 	) (sessionID string, caps *dap.Capabilities, err error)
 
+	// CreateSessionConnect is CreateSession against a debug adapter
+	// that is already listening at addr, a host:port such as one
+	// started by `python -m debugpy --listen host:port`, instead of
+	// spawning the configured adapter. addr is dialed from the host
+	// running the IDE, not from the caller. The adapter ID and the
+	// launch/attach templates configured for langID still apply. It
+	// returns ErrNoAdapterConfigured when langID has no adapter and
+	// an error when addr is not a valid host:port. The session ends,
+	// with no respawn, when the connection drops or on Disconnect.
+	CreateSessionConnect(ctx context.Context, langID, addr string,
+		client ClientCapabilities, subscriber EventSubscriber,
+	) (sessionID string, caps *dap.Capabilities, err error)
+
 	// Launch starts the debuggee with or without debugging.
 	Launch(ctx context.Context, sessionID string, args LaunchRequestArguments) error
 
@@ -205,6 +218,12 @@ type Debugger interface {
 
 // LaunchRequestArguments contains arguments for Launch.
 // These are implementation-specific and not defined by DAP.
+//
+// Extra holds adapter-specific launch arguments (e.g. Delve's mode or
+// buildFlags). It overrides the configured launch template, with
+// nested objects merged key by key, and is overridden by the typed
+// fields: Program, StopOnEntry and NoDebug are always sent; Args, Cwd
+// and Env only when non-empty. Values must be JSON-encodable.
 type LaunchRequestArguments struct {
 	Program     string            `json:"program"`
 	Args        []string          `json:"args,omitempty"`
@@ -212,11 +231,18 @@ type LaunchRequestArguments struct {
 	Env         map[string]string `json:"env,omitempty"`
 	StopOnEntry bool              `json:"stopOnEntry,omitempty"`
 	NoDebug     bool              `json:"noDebug,omitempty"`
+	Extra       map[string]any    `json:"extra,omitempty"`
 }
 
 // AttachRequestArguments contains arguments for Attach.
 // These are implementation-specific and not defined by DAP.
+//
+// Extra holds adapter-specific attach arguments. It overrides the
+// configured attach template, with nested objects merged key by key,
+// and is overridden by PID and Program when they are set. Values must
+// be JSON-encodable.
 type AttachRequestArguments struct {
-	PID     int    `json:"pid,omitempty"`
-	Program string `json:"program,omitempty"`
+	PID     int            `json:"pid,omitempty"`
+	Program string         `json:"program,omitempty"`
+	Extra   map[string]any `json:"extra,omitempty"`
 }

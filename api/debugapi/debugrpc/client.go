@@ -16,6 +16,7 @@ package debugrpc
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -47,7 +48,9 @@ func NewClient(ctx context.Context, cc grpc.ClientConnInterface) *Client {
 	}
 }
 
-// Close closes the client and cancels any ongoing operations.
+// Close closes the client and cancels any ongoing operations. It ends
+// every session this client created: the host disconnects a session
+// whose event stream is cancelled.
 func (c *Client) Close() error {
 	if c.clientCancelCtx != nil {
 		c.clientCancelCtx()
@@ -66,15 +69,48 @@ func (c *Client) CreateSession(
 	client debugapi.ClientCapabilities,
 	subscriber debugapi.EventSubscriber,
 ) (string, *dap.Capabilities, error) {
+	open := func(streamCtx context.Context) (grpc.ServerStreamingClient[SessionEvent], error) {
+		return c.client.CreateSession(streamCtx, &CreateSessionRequest{
+			LangId: langID,
+			Client: clientCapabilitiesToProto(client),
+		})
+	}
+	return c.openSession(ctx, open, subscriber)
+}
+
+// CreateSessionConnect implements debugapi.Debugger. It behaves like
+// CreateSession, against an adapter already listening at addr.
+func (c *Client) CreateSessionConnect(
+	ctx context.Context, langID, addr string,
+	client debugapi.ClientCapabilities,
+	subscriber debugapi.EventSubscriber,
+) (string, *dap.Capabilities, error) {
+	open := func(streamCtx context.Context) (grpc.ServerStreamingClient[SessionEvent], error) {
+		return c.client.CreateSessionConnect(streamCtx, &CreateSessionConnectRequest{
+			LangId:  langID,
+			Address: addr,
+			Client:  clientCapabilitiesToProto(client),
+		})
+	}
+	return c.openSession(ctx, open, subscriber)
+}
+
+// openSession opens a session event stream with open, waits for its
+// SessionOpened message and forwards the remaining events to
+// subscriber. A failed handshake cancels the stream so the host ends
+// the session.
+func (c *Client) openSession(
+	ctx context.Context,
+	open func(context.Context) (grpc.ServerStreamingClient[SessionEvent], error),
+	subscriber debugapi.EventSubscriber,
+) (string, *dap.Capabilities, error) {
 	// The stream must outlive ctx (which typically belongs to
-	// the caller's single request), so we bind it to
-	// c.clientCtx only. The initial handshake respects ctx via
-	// a short-lived joined context.
-	stream, err := c.client.CreateSession(c.clientCtx, &CreateSessionRequest{
-		LangId: langID,
-		Client: clientCapabilitiesToProto(client),
-	})
+	// the caller's single request), so it is bound to
+	// c.clientCtx only. The initial handshake respects ctx.
+	streamCtx, cancel := context.WithCancel(c.clientCtx)
+	stream, err := open(streamCtx)
 	if err != nil {
+		cancel()
 		return "", nil, fmt.Errorf("create session: %w", err)
 	}
 
@@ -82,10 +118,14 @@ func (c *Client) CreateSession(
 	// caller's ctx so slow adapter startup can be aborted.
 	opened, err := recvSessionOpened(ctx, stream)
 	if err != nil {
+		cancel()
 		return "", nil, err
 	}
 
-	go drainSessionEvents(stream, subscriber)
+	go func() {
+		defer cancel()
+		drainSessionEvents(stream, subscriber)
+	}()
 
 	return opened.GetSessionId(),
 		capabilitiesFromProto(opened.GetCapabilities()), nil
@@ -160,6 +200,10 @@ func drainSessionEvents(
 
 // Launch implements debugapi.Debugger.
 func (c *Client) Launch(ctx context.Context, sessionID string, args debugapi.LaunchRequestArguments) error {
+	extra, err := marshalExtra(args.Extra)
+	if err != nil {
+		return fmt.Errorf("launch: %w", err)
+	}
 	ctx, cancel := joincontext.New(ctx, c.clientCtx)
 	defer cancel()
 
@@ -171,14 +215,19 @@ func (c *Client) Launch(ctx context.Context, sessionID string, args debugapi.Lau
 		Env:         args.Env,
 		StopOnEntry: args.StopOnEntry,
 		NoDebug:     args.NoDebug,
+		Extra:       extra,
 	}
 
-	_, err := c.client.Launch(ctx, req)
+	_, err = c.client.Launch(ctx, req)
 	return err
 }
 
 // Attach implements debugapi.Debugger.
 func (c *Client) Attach(ctx context.Context, sessionID string, args debugapi.AttachRequestArguments) error {
+	extra, err := marshalExtra(args.Extra)
+	if err != nil {
+		return fmt.Errorf("attach: %w", err)
+	}
 	ctx, cancel := joincontext.New(ctx, c.clientCtx)
 	defer cancel()
 
@@ -186,10 +235,24 @@ func (c *Client) Attach(ctx context.Context, sessionID string, args debugapi.Att
 		SessionId: sessionID,
 		Pid:       int32(args.PID),
 		Program:   args.Program,
+		Extra:     extra,
 	}
 
-	_, err := c.client.Attach(ctx, req)
+	_, err = c.client.Attach(ctx, req)
 	return err
+}
+
+// marshalExtra encodes adapter-specific arguments as a JSON object,
+// or nil when there are none.
+func marshalExtra(extra map[string]any) ([]byte, error) {
+	if len(extra) == 0 {
+		return nil, nil
+	}
+	b, err := json.Marshal(extra)
+	if err != nil {
+		return nil, fmt.Errorf("marshal extra arguments: %w", err)
+	}
+	return b, nil
 }
 
 // ConfigurationDone implements debugapi.Debugger.

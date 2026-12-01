@@ -30,7 +30,18 @@ service Debugger {
   // carrying the session_id and adapter capabilities. Subsequent
   // messages carry DAP events. The stream ends when the session
   // is terminated, disconnected, or the adapter fails permanently.
+  // Cancelling the stream ends the session: the host disconnects
+  // it as if the caller had sent Disconnect with default arguments.
   rpc CreateSession(CreateSessionRequest) returns (stream SessionEvent);
+
+  // CreateSessionConnect is CreateSession against a debug adapter
+  // that is already listening at a host:port address (e.g. one
+  // started by `python -m debugpy --listen host:port`) instead of
+  // one the host spawns. The adapter ID and launch/attach templates
+  // configured for lang_id still apply. The host dials the address,
+  // and the session ends, with no respawn, when the connection
+  // drops. The stream follows the CreateSession contract.
+  rpc CreateSessionConnect(CreateSessionConnectRequest) returns (stream SessionEvent);
 
   // Session Management
   rpc Launch(LaunchRequest) returns (LaunchResponse);
@@ -265,6 +276,17 @@ message CreateSessionRequest {
   ClientCapabilities client = 2;
 }
 
+message CreateSessionConnectRequest {
+  // lang_id selects the adapter configuration registered under
+  // debugger.<lang_id>; its command is replaced by address.
+  string lang_id = 1;
+  // address is the host:port the adapter listens on, dialed from
+  // the host running the IDE.
+  string address = 2;
+  // Optional client capabilities, as in CreateSessionRequest.
+  ClientCapabilities client = 3;
+}
+
 message ClientCapabilities {
   string client_id = 1;
   string client_name = 2;
@@ -311,6 +333,10 @@ message LaunchRequest {
   map<string, string> env = 4;
   bool stop_on_entry = 5;
   bool no_debug = 6;
+  // extra holds a JSON object of adapter-specific launch
+  // arguments. It overrides the configured template and is
+  // overridden by the typed fields above.
+  bytes extra = 7;
   string session_id = 100;
 }
 
@@ -319,6 +345,10 @@ message LaunchResponse {}
 message AttachRequest {
   int32 pid = 1;
   string program = 2;
+  // extra holds a JSON object of adapter-specific attach
+  // arguments. It overrides the configured template and is
+  // overridden by the typed fields above.
+  bytes extra = 3;
   string session_id = 100;
 }
 

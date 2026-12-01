@@ -34,6 +34,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	Debugger_CreateSession_FullMethodName           = "/debug.Debugger/CreateSession"
+	Debugger_CreateSessionConnect_FullMethodName    = "/debug.Debugger/CreateSessionConnect"
 	Debugger_Launch_FullMethodName                  = "/debug.Debugger/Launch"
 	Debugger_Attach_FullMethodName                  = "/debug.Debugger/Attach"
 	Debugger_ConfigurationDone_FullMethodName       = "/debug.Debugger/ConfigurationDone"
@@ -85,7 +86,17 @@ type DebuggerClient interface {
 	// carrying the session_id and adapter capabilities. Subsequent
 	// messages carry DAP events. The stream ends when the session
 	// is terminated, disconnected, or the adapter fails permanently.
+	// Cancelling the stream ends the session: the host disconnects
+	// it as if the caller had sent Disconnect with default arguments.
 	CreateSession(ctx context.Context, in *CreateSessionRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SessionEvent], error)
+	// CreateSessionConnect is CreateSession against a debug adapter
+	// that is already listening at a host:port address (e.g. one
+	// started by `python -m debugpy --listen host:port`) instead of
+	// one the host spawns. The adapter ID and launch/attach templates
+	// configured for lang_id still apply. The host dials the address,
+	// and the session ends, with no respawn, when the connection
+	// drops. The stream follows the CreateSession contract.
+	CreateSessionConnect(ctx context.Context, in *CreateSessionConnectRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SessionEvent], error)
 	// Session Management
 	Launch(ctx context.Context, in *LaunchRequest, opts ...grpc.CallOption) (*LaunchResponse, error)
 	Attach(ctx context.Context, in *AttachRequest, opts ...grpc.CallOption) (*AttachResponse, error)
@@ -153,6 +164,25 @@ func (c *debuggerClient) CreateSession(ctx context.Context, in *CreateSessionReq
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type Debugger_CreateSessionClient = grpc.ServerStreamingClient[SessionEvent]
+
+func (c *debuggerClient) CreateSessionConnect(ctx context.Context, in *CreateSessionConnectRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[SessionEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &Debugger_ServiceDesc.Streams[1], Debugger_CreateSessionConnect_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[CreateSessionConnectRequest, SessionEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Debugger_CreateSessionConnectClient = grpc.ServerStreamingClient[SessionEvent]
 
 func (c *debuggerClient) Launch(ctx context.Context, in *LaunchRequest, opts ...grpc.CallOption) (*LaunchResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
@@ -500,7 +530,17 @@ type DebuggerServer interface {
 	// carrying the session_id and adapter capabilities. Subsequent
 	// messages carry DAP events. The stream ends when the session
 	// is terminated, disconnected, or the adapter fails permanently.
+	// Cancelling the stream ends the session: the host disconnects
+	// it as if the caller had sent Disconnect with default arguments.
 	CreateSession(*CreateSessionRequest, grpc.ServerStreamingServer[SessionEvent]) error
+	// CreateSessionConnect is CreateSession against a debug adapter
+	// that is already listening at a host:port address (e.g. one
+	// started by `python -m debugpy --listen host:port`) instead of
+	// one the host spawns. The adapter ID and launch/attach templates
+	// configured for lang_id still apply. The host dials the address,
+	// and the session ends, with no respawn, when the connection
+	// drops. The stream follows the CreateSession contract.
+	CreateSessionConnect(*CreateSessionConnectRequest, grpc.ServerStreamingServer[SessionEvent]) error
 	// Session Management
 	Launch(context.Context, *LaunchRequest) (*LaunchResponse, error)
 	Attach(context.Context, *AttachRequest) (*AttachResponse, error)
@@ -552,6 +592,9 @@ type UnimplementedDebuggerServer struct{}
 
 func (UnimplementedDebuggerServer) CreateSession(*CreateSessionRequest, grpc.ServerStreamingServer[SessionEvent]) error {
 	return status.Error(codes.Unimplemented, "method CreateSession not implemented")
+}
+func (UnimplementedDebuggerServer) CreateSessionConnect(*CreateSessionConnectRequest, grpc.ServerStreamingServer[SessionEvent]) error {
+	return status.Error(codes.Unimplemented, "method CreateSessionConnect not implemented")
 }
 func (UnimplementedDebuggerServer) Launch(context.Context, *LaunchRequest) (*LaunchResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Launch not implemented")
@@ -683,6 +726,17 @@ func _Debugger_CreateSession_Handler(srv interface{}, stream grpc.ServerStream) 
 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type Debugger_CreateSessionServer = grpc.ServerStreamingServer[SessionEvent]
+
+func _Debugger_CreateSessionConnect_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(CreateSessionConnectRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(DebuggerServer).CreateSessionConnect(m, &grpc.GenericServerStream[CreateSessionConnectRequest, SessionEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type Debugger_CreateSessionConnectServer = grpc.ServerStreamingServer[SessionEvent]
 
 func _Debugger_Launch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(LaunchRequest)
@@ -1422,6 +1476,11 @@ var Debugger_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "CreateSession",
 			Handler:       _Debugger_CreateSession_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "CreateSessionConnect",
+			Handler:       _Debugger_CreateSessionConnect_Handler,
 			ServerStreams: true,
 		},
 	},
