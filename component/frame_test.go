@@ -345,3 +345,224 @@ func TestFrameScrollbarCalculate(t *testing.T) {
 		})
 	})
 }
+
+func TestFramePadding(t *testing.T) {
+	tests := []struct {
+		name          string
+		theme, min    Padding
+		width, height int
+		wantPos       term.Coordinates
+		wantW, wantH  int
+		expected      string
+	}{
+		{
+			name: "zero", width: 6, height: 4,
+			wantPos: term.Coordinates{X: 1, Y: 1}, wantW: 4, wantH: 2,
+			expected: `
+┌────┐
+│XXXX│
+│XXXX│
+└────┘`,
+		},
+		{
+			name: "uniform", theme: Padding{1, 1, 1, 1}, width: 6, height: 5,
+			wantPos: term.Coordinates{X: 2, Y: 2}, wantW: 2, wantH: 1,
+			expected: `
+┌────┐
+│    │
+│ XX │
+│    │
+└────┘`,
+		},
+		{
+			name: "asymmetric", theme: Padding{Left: 2, Right: 1}, width: 7, height: 4,
+			wantPos: term.Coordinates{X: 3, Y: 1}, wantW: 2, wantH: 2,
+			expected: `
+┌─────┐
+│  XX │
+│  XX │
+└─────┘`,
+		},
+		{
+			name:  "per side max of theme and min",
+			theme: Padding{Left: 1, Right: 1}, min: Padding{Top: 1, Left: 1, Right: 2},
+			width: 7, height: 4,
+			wantPos: term.Coordinates{X: 2, Y: 2}, wantW: 2, wantH: 1,
+			expected: `
+┌─────┐
+│     │
+│ XX  │
+└─────┘`,
+		},
+		{
+			name: "collapses the horizontal axis only", theme: Padding{1, 1, 1, 1},
+			width: 4, height: 5,
+			wantPos: term.Coordinates{X: 1, Y: 2}, wantW: 2, wantH: 1,
+			expected: `
+┌──┐
+│  │
+│XX│
+│  │
+└──┘`,
+		},
+		{
+			name: "collapses the vertical axis only", theme: Padding{1, 1, 1, 1},
+			width: 6, height: 3,
+			wantPos: term.Coordinates{X: 2, Y: 1}, wantW: 2, wantH: 1,
+			expected: `
+┌────┐
+│ XX │
+└────┘`,
+		},
+		{
+			name: "drops border and padding below 3 cells", theme: Padding{1, 1, 1, 1},
+			width: 2, height: 2,
+			wantPos: term.Coordinates{}, wantW: 2, wantH: 2,
+			expected: `
+XX
+XX`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := NewFrame(&TestComponent{Ch: 'X'})
+			f.Padding = tt.theme
+			f.MinPadding = tt.min
+			comptest.TestComponent(t, f, term.NewStringWriter(tt.width, tt.height),
+				[]comptest.TestCase{
+					{Action: func() { f.Resize(tt.width, tt.height) }, Expected: tt.expected},
+				})
+			assert.Equal(t, tt.wantPos, f.ContentPosition())
+			w, h := f.ContentSize()
+			assert.Equal(t, tt.wantW, w)
+			assert.Equal(t, tt.wantH, h)
+		})
+	}
+}
+
+func TestFramePaddingHeightAndDimensions(t *testing.T) {
+	tests := []struct {
+		name               string
+		theme, min         Padding
+		width, wantHeight  int
+		wantDimW, wantDimH int
+	}{
+		{name: "zero", width: 10, wantHeight: 12, wantDimW: 4, wantDimH: 4},
+		{
+			name: "uniform", theme: Padding{1, 1, 1, 1},
+			width: 10, wantHeight: 14, wantDimW: 6, wantDimH: 6,
+		},
+		{
+			name: "asymmetric max", theme: Padding{Left: 1, Right: 1}, min: Padding{Top: 1, Right: 2},
+			width: 10, wantHeight: 13, wantDimW: 7, wantDimH: 5,
+		},
+		{
+			name: "horizontal padding collapses in Height", theme: Padding{Left: 1, Right: 1, Top: 1},
+			width: 4, wantHeight: 13, wantDimW: 6, wantDimH: 5,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			r := testResponsive('a', 10)
+			f := NewFrame(r)
+			f.Padding = tt.theme
+			f.MinPadding = tt.min
+			assert.Equal(t, tt.wantHeight, f.Height(tt.width))
+
+			fl := NewFrame(StaticFloating(&TestComponent{}, 2, 2))
+			fl.Padding = tt.theme
+			fl.MinPadding = tt.min
+			w, h := fl.Dimensions()
+			assert.Equal(t, tt.wantDimW, w)
+			assert.Equal(t, tt.wantDimH, h)
+		})
+	}
+}
+
+func TestFramePaddingAttributes(t *testing.T) {
+	plum := term.NewRGBColor(0x80, 0x40, 0x80)
+	tests := []struct {
+		name  string
+		attrs term.Attributes
+		want  term.Attributes
+	}{
+		{"zero keeps the background", term.Attributes{}, term.Attributes{Bg: plum}},
+		{"set attributes paint", term.Attributes{Bg: term.ColorRed}, term.Attributes{Bg: term.ColorRed}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := NewFrame(&TestComponent{Ch: 'X'})
+			f.MinPadding = Padding{Left: 1, Right: 1}
+			f.PaddingAttributes = tt.attrs
+			f.Attributes = term.Attributes{Bg: term.ColorBlue}
+			f.Resize(5, 3)
+			w := term.NewStringWriter(5, 3)
+			for x := range 5 {
+				w.SetCell(term.Coordinates{X: x, Y: 1}, term.NewCell('.', 1, term.Attributes{Bg: plum}))
+			}
+			f.Draw(w)
+			cells := w.Cells()
+			left, right := cells[5+1], cells[5+3]
+			assert.Equal(t, ' ', left.Ch)
+			assert.Equal(t, tt.want.Bg, left.Bg)
+			assert.Equal(t, tt.want.Bg, right.Bg)
+			assert.Equal(t, term.ColorBlue, cells[0].Bg, "border keeps its own attributes")
+			assert.Equal(t, 'X', cells[5+2].Ch)
+		})
+	}
+}
+
+func TestFramePaddingScrollBarStaysOnBorder(t *testing.T) {
+	f := NewFrame(scrollingComponent{TestComponent: &TestComponent{Ch: 'X'}})
+	f.Padding = Padding{Left: 1, Right: 1}
+	f.ScrollBarCharSet = ScrollBarCharSet{Middle: '▐'}
+	comptest.TestComponent(t, f, term.NewStringWriter(6, 6), []comptest.TestCase{
+		{Action: func() { f.Resize(6, 6) }, Expected: `
+┌────┐
+│ XX ▐
+│ XX ▐
+│ XX ▐
+│ XX │
+└────┘`},
+	})
+	pos, _, ok := f.ScrollBar()
+	assert.True(t, ok)
+	assert.Equal(t, 5, pos.X)
+}
+
+func TestFramePaddingRelayout(t *testing.T) {
+	tests := []struct {
+		name   string
+		change func(f *Frame)
+		draw   bool
+	}{
+		{"SetFrameCharSet", func(f *Frame) {
+			cs := FrameCharSetHighlight()
+			cs.Padding = Padding{Left: 2}
+			f.SetFrameCharSet(cs)
+		}, false},
+		{"SetMinPadding", func(f *Frame) { f.SetMinPadding(Padding{Left: 2}) }, false},
+		{"field assignment before Draw", func(f *Frame) { f.MinPadding = Padding{Left: 2} }, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			f := NewFrame(&TestComponent{Ch: 'X'})
+			f.Resize(8, 4)
+			assert.Equal(t, term.Coordinates{X: 1, Y: 1}, f.ContentPosition())
+			tt.change(f)
+			if tt.draw {
+				f.Draw(term.NewStringWriter(8, 4))
+			}
+			assert.Equal(t, term.Coordinates{X: 3, Y: 1}, f.ContentPosition())
+			w, _ := f.ContentSize()
+			assert.Equal(t, 4, w)
+		})
+	}
+}
+
+func TestPaddingMax(t *testing.T) {
+	got := Padding{Top: 1, Right: 0, Bottom: 3, Left: 1}.Max(Padding{Top: 0, Right: 2, Bottom: 1, Left: 1})
+	assert.Equal(t, Padding{Top: 1, Right: 2, Bottom: 3, Left: 1}, got)
+	assert.Equal(t, 3, got.Horizontal())
+	assert.Equal(t, 4, got.Vertical())
+}

@@ -19,6 +19,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/unstablebuild/rune-go-sdk/component"
 	"github.com/unstablebuild/rune-go-sdk/term"
 )
 
@@ -66,6 +67,51 @@ func TestFrameHandleMouse(t *testing.T) {
 			f.Handle(term.Event{Type: term.EventMouse, Key: tc.key, MouseX: tc.x, MouseY: tc.y})
 			assert.Equal(t, tc.wantX, got.MouseX, "x")
 			assert.Equal(t, tc.wantY, got.MouseY, "y")
+		})
+	}
+}
+
+func TestFramePaddingCursorAndMouse(t *testing.T) {
+	tests := []struct {
+		name         string
+		theme, min   component.Padding
+		x, y         int
+		wantX, wantY int
+		wantCursor   term.Coordinates
+	}{
+		{
+			name: "content past the padding", theme: component.Padding{Left: 1, Right: 1},
+			x: 3, y: 2, wantX: 1, wantY: 1, wantCursor: term.Coordinates{X: 3, Y: 1},
+		},
+		{
+			name: "a click in the padding clamps onto the content", theme: component.Padding{Left: 1, Right: 1},
+			x: 1, y: 2, wantX: 0, wantY: 1, wantCursor: term.Coordinates{X: 3, Y: 1},
+		},
+		{
+			name:  "min padding and theme padding take the max per side",
+			theme: component.Padding{Left: 1}, min: component.Padding{Top: 1, Left: 2},
+			x: 4, y: 3, wantX: 1, wantY: 1, wantCursor: term.Coordinates{X: 4, Y: 2},
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			var got term.Event
+			h := &TestHandler{
+				CursorPos: term.Coordinates{X: 1},
+				HandleOverride: func(ev term.Event) (bool, bool) {
+					got = ev
+					return false, true
+				},
+			}
+			f := NewFrame(h)
+			f.Padding = tc.theme
+			f.MinPadding = tc.min
+			f.Resize(8, 6)
+			f.Handle(term.Event{Type: term.EventMouse, Key: term.MouseLeft, MouseX: tc.x, MouseY: tc.y})
+			assert.Equal(t, tc.wantX, got.MouseX, "x")
+			assert.Equal(t, tc.wantY, got.MouseY, "y")
+			pos, _, _ := f.Cursor()
+			assert.Equal(t, tc.wantCursor, pos)
 		})
 	}
 }

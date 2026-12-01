@@ -52,6 +52,51 @@ type FrameCharSet struct {
 	// border cells. The runes stay what writers that cannot draw images
 	// show.
 	Graphics FrameCharSetGraphics
+
+	// Padding is the number of blank cells on each side between the
+	// border and the content. Frame honours it, together with its
+	// MinPadding; DrawFrame and FrameUnion ignore it and draw only the
+	// border. When a frame is too small, its padding is dropped one axis
+	// at a time where it would leave less than one content cell on that
+	// axis, before the border itself is dropped below 3 cells.
+	Padding Padding
+}
+
+// Padding is a number of cells on each side of a rectangle.
+type Padding struct {
+	Top, Right, Bottom, Left int
+}
+
+// Horizontal returns the sum of the left and right padding.
+func (p Padding) Horizontal() int {
+	return p.Left + p.Right
+}
+
+// Vertical returns the sum of the top and bottom padding.
+func (p Padding) Vertical() int {
+	return p.Top + p.Bottom
+}
+
+// Max returns the larger of p and o on each side.
+func (p Padding) Max(o Padding) Padding {
+	return Padding{
+		Top:    max(p.Top, o.Top),
+		Right:  max(p.Right, o.Right),
+		Bottom: max(p.Bottom, o.Bottom),
+		Left:   max(p.Left, o.Left),
+	}
+}
+
+// collapse drops the padding of each axis on which the frame's
+// interior, inner width x inner height cells, leaves no content cell.
+func (p Padding) collapse(innerWidth, innerHeight int) Padding {
+	if innerWidth-p.Horizontal() < 1 {
+		p.Left, p.Right = 0, 0
+	}
+	if innerHeight-p.Vertical() < 1 {
+		p.Top, p.Bottom = 0, 0
+	}
+	return p
 }
 
 // FrameCharSetGraphics names an image for each slot of a FrameCharSet.
@@ -287,9 +332,22 @@ type Frame struct {
 	ScrollBarAttributes term.Attributes
 	ScrollBarCharSet    ScrollBarCharSet
 
+	// MinPadding is the least padding the owner of the frame wants
+	// between the border and the content. The frame lays out the larger
+	// of it and FrameCharSet.Padding on each side; see EffectivePadding.
+	MinPadding Padding
+
+	// PaddingAttributes are the attributes of the blank padding cells.
+	// The zero value keeps whatever background is underneath them.
+	PaddingAttributes term.Attributes
+
 	content         Virtual[tui.Component]
 	bwidth, bheight int
 	width, height   int
+	sized           bool
+	// laidPadding is the EffectivePadding the last layout used, before
+	// it collapsed to fit.
+	laidPadding Padding
 }
 
 var _ WithAttributes = (*Frame)(nil)
@@ -319,9 +377,39 @@ func (f *Frame) Content() tui.Component {
 // is not a Floating component this method panics.
 func (f *Frame) Dimensions() (width, height int) {
 	width, height = f.content.C.(Floating).Dimensions()
-	width += 2
-	height += 2
+	pad := f.EffectivePadding()
+	pad = pad.collapse(width+pad.Horizontal(), height+pad.Vertical())
+	width += 2 + pad.Horizontal()
+	height += 2 + pad.Vertical()
 	return
+}
+
+// EffectivePadding returns the padding the frame lays out between its
+// border and its content: the larger of FrameCharSet.Padding and
+// MinPadding on each side. A frame too small for it drops it as
+// described in FrameCharSet.Padding.
+func (f *Frame) EffectivePadding() Padding {
+	return f.Padding.Max(f.MinPadding)
+}
+
+// SetFrameCharSet replaces the frame's charset and lays out the content
+// again at once if that changes its effective padding.
+func (f *Frame) SetFrameCharSet(cs FrameCharSet) {
+	f.FrameCharSet = cs
+	f.relayout()
+}
+
+// SetMinPadding replaces the frame's MinPadding and lays out the
+// content again at once if that changes its effective padding.
+func (f *Frame) SetMinPadding(p Padding) {
+	f.MinPadding = p
+	f.relayout()
+}
+
+func (f *Frame) relayout() {
+	if f.sized && f.laidPadding != f.EffectivePadding() {
+		f.Resize(f.width, f.height)
+	}
 }
 
 // SetContent updates the underlying component and resizes it
@@ -354,15 +442,21 @@ func (f *Frame) SetAttr(attr term.Attributes) (ret term.Attributes) {
 // Resize updates this frame with a new width and height. If width or height
 // is smaller than 3 cells, the border will not be drawn.
 func (f *Frame) Resize(width, height int) {
+	f.width, f.height, f.sized = width, height, true
+	f.laidPadding = f.EffectivePadding()
+
 	// deactivate frame if there's not space for content
 	if width < 3 || height < 3 {
 		f.bwidth, f.bheight = 0, 0
-	} else {
-		f.bwidth, f.bheight = 2, 2
+		f.content.Resize(max(0, width), max(0, height))
+		f.content.Move(term.Coordinates{})
+		return
 	}
+	f.bwidth, f.bheight = 2, 2
 
-	alignContent(&f.content, width, height, f.bwidth, f.bheight, AlignmentCentered)
-	f.width, f.height = width, height
+	pad := f.laidPadding.collapse(width-2, height-2)
+	f.content.Resize(width-2-pad.Horizontal(), height-2-pad.Vertical())
+	f.content.Move(term.Coordinates{X: 1 + pad.Left, Y: 1 + pad.Top})
 }
 
 // Height satisfies component.Responsive. It panics if underlying component is
@@ -371,25 +465,28 @@ func (f *Frame) Height(width int) int {
 	if width < 3 {
 		return f.content.C.(Responsive).Height(width)
 	}
-	ret := f.content.C.(Responsive).Height(width - 2)
+	pad := f.EffectivePadding().collapse(width-2, math.MaxInt32)
+	ret := f.content.C.(Responsive).Height(width - 2 - pad.Horizontal())
 	// Ensure that Height is consistent with Resize
 	// behaviour on height or width < 3.
 	// This forces return height to at least be >= 3
 	if ret == 0 {
 		ret = 1
 	}
-	ret += 2
+	ret += 2 + pad.Vertical()
 	return ret
 }
 
 // Draw draws this frame's border and contents to the given Writer.
 func (f *Frame) Draw(w term.Writer) {
+	f.relayout()
 	if f.bwidth == 0 || f.bheight == 0 {
 		f.content.Draw(w)
 		return
 	}
 	limitX, limitY := f.width-1, f.height-1
 	DrawFrame(w, f.FrameCharSet, f.Attributes, limitX, limitY)
+	f.drawPadding(w)
 	f.content.Draw(w)
 
 	offset, height, ok := f.ScrollBar()
@@ -407,9 +504,29 @@ func (f *Frame) Draw(w term.Writer) {
 	}
 }
 
-// ContentPosition returns the position of the content inside this frame.
+func (f *Frame) drawPadding(w term.Writer) {
+	attrs := f.PaddingAttributes
+	if attrs == (term.Attributes{}) {
+		attrs.Attrs = term.AttrKeepBackground
+	}
+	cell := term.NewCell(' ', 1, attrs)
+	pos := f.content.Position()
+	cw, ch := f.content.Width(), f.content.Height()
+	for y := 1; y < f.height-1; y++ {
+		inRows := y >= pos.Y && y < pos.Y+ch
+		for x := 1; x < f.width-1; x++ {
+			if inRows && x >= pos.X && x < pos.X+cw {
+				continue
+			}
+			w.SetCell(term.Coordinates{X: x, Y: y}, cell)
+		}
+	}
+}
+
+// ContentPosition returns the position of the content inside this frame,
+// past its border and padding.
 func (f *Frame) ContentPosition() term.Coordinates {
-	return calculateContentOffset(f.bwidth, f.bheight, AlignmentCentered)
+	return f.content.Position()
 }
 
 // ContentSize returns the size and width of the inner content.

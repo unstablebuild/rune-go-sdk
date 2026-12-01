@@ -236,20 +236,17 @@ func (p *Prompt) Init(cfg PromptConfig) {
 				ContentAlignment: AlignmentCentered,
 			})
 		}
-		// Inner span provides minimum padding around the text.
-		// Outer span auto-centers the padded text when the
-		// frame is wider than its natural width (uniform sizing).
-		inner := NewSpan(text, SpanConfig{
-			PadHorizontal:    2,
-			ContentAlignment: AlignmentCentered,
-		})
-		outer := NewSpan(inner, SpanConfig{
+		// The span auto-centers the text when the frame is wider than
+		// its natural width (uniform sizing).
+		outer := NewSpan(text, SpanConfig{
 			PadAutoFloating:  true,
 			ContentAlignment: AlignmentCentered,
 		})
 		frame := NewFrame(outer)
 		frame.FrameCharSet = cfg.Frame
 		frame.Attributes = textAttr
+		frame.MinPadding = Padding{Left: 1, Right: 1}
+		frame.PaddingAttributes = textAttr
 		return frame
 	}, cfg)
 }

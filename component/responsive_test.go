@@ -308,3 +308,26 @@ func TestNopResponsive(t *testing.T) {
 		assert.Equal(t, "     \n     \n     \n     \n     ", w.String())
 	})
 }
+
+func TestResponsiveStringFramePadding(t *testing.T) {
+	cs := FrameCharSetDefault()
+	cs.Padding = Padding{Left: 1, Right: 1}
+	s := NewResponsiveString("aaaaaa", StringResponsiveConfig{
+		StringConfig: StringConfig{FrameCharSet: cs},
+	})
+	assert.Equal(t, 5, s.Height(6), "wraps to the width left by the border and padding")
+	s.Resize(6, 5)
+	w, h := s.Dimensions()
+	assert.Equal(t, 6, w)
+	assert.Equal(t, 5, h)
+
+	testString(t, func(in string) tui.Component {
+		return NewResponsiveString(in, StringResponsiveConfig{
+			StringConfig: StringConfig{FrameCharSet: cs},
+		})
+	}, 6, 5, "aaaaaa", `┌────┐
+│ aa │
+│ aa │
+│ aa │
+└────┘`)
+}

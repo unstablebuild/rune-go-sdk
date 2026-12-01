@@ -228,8 +228,9 @@ func newStringComp(
 	shouldFrame := frameCharSet != (FrameCharSet{})
 
 	var height int
+	framePad := frameCharSet.Padding
 	if shouldFrame {
-		minWidth -= (2 + padWidth)
+		minWidth -= 2 + padWidth + framePad.Horizontal()
 	}
 	width := max(minWidth, term.CalculateOptimalWidth(cells))
 
@@ -245,12 +246,13 @@ func newStringComp(
 			background := term.NewCell(c, 1, attr)
 			comp = withBackgroundWrapper(comp, height, width, background, false, false, alg)
 		}
-		width += 2 + padWidth
-		height += 2 + padHeight
+		width += 2 + padWidth + framePad.Horizontal()
+		height += 2 + padHeight + framePad.Vertical()
 
 		frame := NewFrame(comp)
 		frame.Attributes = attr
 		frame.FrameCharSet = frameCharSet
+		frame.PaddingAttributes = attr
 		comp = stringerFrame{Stringer: comp, Frame: frame}
 	}
 

@@ -101,7 +101,7 @@ func (s *ResponsiveString) Height(width int) int {
 	height := len(s.massageInput(width))
 	height += s.cfg.PaddingVertical
 	if s.cfg.FrameCharSet != (FrameCharSet{}) {
-		height += 2
+		height += 2 + s.cfg.Padding.Vertical()
 	}
 	return height
 }
@@ -144,6 +144,9 @@ func (s *ResponsiveString) massageInput(width int) [][]term.Cell {
 	effectiveWidth := width
 	if effectiveWidth > 2 && s.cfg.FrameCharSet != (FrameCharSet{}) {
 		effectiveWidth -= 2
+		if framePad := s.cfg.Padding.Horizontal(); effectiveWidth > framePad {
+			effectiveWidth -= framePad
+		}
 	}
 	if effectiveWidth > s.cfg.PaddingHorizontal {
 		effectiveWidth -= s.cfg.PaddingHorizontal

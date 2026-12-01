@@ -20,7 +20,8 @@ import (
 )
 
 // FrameUnionCharSet configures the characters used to draw the frame union
-// between the top and bottom components.
+// between the top and bottom components. FrameUnion ignores the
+// embedded FrameCharSet's Padding: its junctions sit on the border.
 type FrameUnionCharSet struct {
 	FrameCharSet
 	Left   rune

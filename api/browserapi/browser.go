@@ -192,6 +192,11 @@ type FloatingConfig struct {
 	NoWindowBar bool
 	// Title is rendered on the window bar.
 	Title string
+	// MinPadding is the least padding between the window's frame line
+	// and its content. A larger padding set by the theme wins. When the
+	// window manager draws no frames, the content is inset by it
+	// instead.
+	MinPadding component.Padding
 }
 
 // PromptConfig is a prompt that a Prompter opens.

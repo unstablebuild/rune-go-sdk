@@ -81,6 +81,30 @@ func TestDrawPrompt(t *testing.T) {
 		)
 	})
 
+	t.Run("with frame padding", func(t *testing.T) {
+		padded := FrameCharSetDefault()
+		padded.Padding = Padding{Left: 1, Right: 1}
+		wide := FrameCharSetDefault()
+		wide.Padding = Padding{Left: 2, Right: 2}
+		for _, tc := range []struct {
+			name  string
+			frame FrameCharSet
+			label string
+		}{
+			{"frame padding of one does not add to the minimum", padded, "│ Yay │"},
+			{"wider frame padding wins", wide, "│  Yay  │"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				p := NewPrompt(PromptConfig{Message: "Do you?", Options: []string{"Yay", "Nay"}, Frame: tc.frame})
+				p.Resize(30, 10)
+				w := term.NewStringWriter(30, 10)
+				p.Draw(w)
+				require.NoError(t, w.Flush())
+				assert.Contains(t, w.String(), tc.label)
+			})
+		}
+	})
+
 	t.Run("with frame three options", func(t *testing.T) {
 		testDrawPrompt(t, PromptConfig{
 			Message: "Why?",
