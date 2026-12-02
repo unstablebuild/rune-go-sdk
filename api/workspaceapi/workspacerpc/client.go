@@ -288,11 +288,7 @@ func (c *Client) StartCommand(
 		cancelFn()
 		return 0, fmt.Errorf("new stream: %v", err)
 	}
-	var setsid, setctty bool
-	if cmd.SysProcAttr != nil {
-		setsid = cmd.SysProcAttr.Setsid
-		setctty = cmd.SysProcAttr.Setctty
-	}
+	setsid, setctty := sessionFlags(cmd.SysProcAttr)
 	req := CommandPayload{
 		Type: CommandPayload_TypeStart,
 		Start: &StartCommandRequest{
