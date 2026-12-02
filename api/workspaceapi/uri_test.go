@@ -144,6 +144,25 @@ func TestJoin(t *testing.T) {
 	}
 }
 
+func TestFileURI(t *testing.T) {
+	for _, tc := range []struct {
+		local, uri, path, name string
+	}{
+		{local: "/", uri: "file:///", path: "/", name: "/"},
+		{local: "/tmp/a", uri: "file:///tmp/a", path: "/tmp/a", name: "a"},
+		{local: "/tmp/a/../b", uri: "file:///tmp/b", path: "/tmp/b", name: "b"},
+	} {
+		t.Run(tc.local, func(t *testing.T) {
+			u, err := FileURI(tc.local)
+			require.NoError(t, err)
+			assert.Equal(t, tc.uri, u.String())
+			assert.Equal(t, tc.path, u.Path())
+			assert.Equal(t, tc.name, u.Name())
+			assert.Equal(t, tc.path, u.LocalPath())
+		})
+	}
+}
+
 func TestRelPath(t *testing.T) {
 	tsuite := []struct {
 		workspaceURI string
