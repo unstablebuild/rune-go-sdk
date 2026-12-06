@@ -28,6 +28,8 @@ func TestButtonImagesDraw(t *testing.T) {
 	hover := testButtonImage("hover")
 	selected := testButtonImage("selected")
 	pressed := testButtonImage("pressed")
+	idleWhole := newTestImage("idle.whole")
+	hoverWhole := newTestImage("hover.whole")
 	loading := ButtonImage{
 		Left:   &testImage{name: "loading", loading: true},
 		Middle: &testImage{name: "loading", loading: true},
@@ -82,6 +84,27 @@ func TestButtonImagesDraw(t *testing.T) {
 				"idle.middle 3,1 1x1", "idle.middle 4,1 1x1",
 				"idle.left 2,1 1x1", "idle.right 5,1 1x1",
 			},
+			wantRet: true,
+		},
+		{
+			name: "whole covers the label and outset with one picture, under the rest",
+			images: &ButtonImages{
+				Idle:   ButtonImage{Whole: idleWhole, Middle: idle.Middle},
+				Outset: ButtonOutset{Top: 1, Bottom: 2, Sides: 1},
+			},
+			label: label,
+			state: ButtonIdle,
+			want: []string{
+				"idle.whole 1,0 6x4", "idle.middle 3,0 1x4", "idle.middle 4,0 1x4",
+			},
+			wantRet: true,
+		},
+		{
+			name:    "a state with a whole picture alone has images",
+			images:  &ButtonImages{Idle: idle, Hover: ButtonImage{Whole: hoverWhole}},
+			label:   image.Rect(0, 0, 1, 1),
+			state:   ButtonPressed,
+			want:    []string{"hover.whole 0,0 1x1"},
 			wantRet: true,
 		},
 		{

@@ -36,17 +36,18 @@ const (
 	ButtonPressed
 )
 
-// ButtonImage is the images of a button in one state: Left covers the
-// first cell of its label, Right its last and Middle each cell between.
-// A nil image leaves its cells as the label drew them. A label one cell
-// wide is covered by both Left and Right.
+// ButtonImage is the images of a button in one state: Whole covers the
+// whole button, its label and outset, with one picture, and over it
+// Left covers the first cell of its label, Right its last and Middle
+// each cell between. A nil image leaves its cells as the label drew
+// them. A label one cell wide is covered by both Left and Right.
 type ButtonImage struct {
-	Left, Middle, Right tui.Component
+	Whole, Left, Middle, Right tui.Component
 }
 
 // Empty reports whether i has no image.
 func (i ButtonImage) Empty() bool {
-	return i.Left == nil && i.Middle == nil && i.Right == nil
+	return i.Whole == nil && i.Left == nil && i.Middle == nil && i.Right == nil
 }
 
 // ButtonOutset is how many cells the images of a button reach past its
@@ -120,6 +121,7 @@ func (b *ButtonImages) Draw(w term.Writer, label image.Rectangle, st ButtonState
 	}
 	top, bottom := label.Min.Y-o.Top, label.Max.Y+o.Bottom
 	first, last := label.Min.X, label.Max.X-1
+	draw(img.Whole, image.Rect(first-o.Sides, top, last+1+o.Sides, bottom))
 	for x := first + 1; x < last; x++ {
 		draw(img.Middle, image.Rect(x, top, x+1, bottom))
 	}
